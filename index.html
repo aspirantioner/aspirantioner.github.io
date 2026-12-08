@@ -44,22 +44,17 @@
         data-en="<b>cctask-qa-platform</b>: a review-and-run platform for harbor task evaluation items, covering the whole flow &mdash; format checks, static review, running, verification and trajectory analysis."></li>
     <li data-zh="<b>bench-qc</b>：轻量的质检工具，每道题输出一张质检卡，列出题面、答案、评分器等方面的问题和证据。这里的「静态」指不让被测模型做题：质检模型只读题，题目自带的评分器只给参考解和几种构造出来的答案打分。"
         data-en="<b>bench-qc</b>: a light review tool that prints one card per task, listing problems and the evidence for them in the prompt, the answer and the grader. &ldquo;Static&rdquo; means the model under test never solves the task: the reviewing model only reads it, and the task&rsquo;s own grader scores the reference solution plus a few constructed answers."></li>
-    <li data-zh="一轮评测是几十个模型 × 几十道题 × 重复多次，上百个沙盒同时在跑。平台失败和模型失败分开记：限流、预算耗尽、供应商不可用不算模型答错，挂起等恢复后自动补跑。分数和题目版本绑定，题目一改，旧分数自动不计入。"
-        data-en="One round is dozens of models × dozens of tasks × several repeats, with hundreds of sandboxes live at once. Platform failures and model failures are counted separately: rate limits, an exhausted budget or an unavailable provider are not a wrong answer, so those slots are held and refilled once the platform recovers. Every score is bound to the exact version of the task, so changing a task retires the old scores."></li>
   </ul>
 
   <h3 data-zh="垂类评测集构建" data-en="Domain evaluation sets">垂类评测集构建</h3>
   <ul>
-    <li data-zh="<b>divercctask</b>：收集公司内部各专业员工办公所涉及的垂类方向题目，例如前后端开发、UI 与游戏设计、客户端开发、模型训练，用于 coding 方向的模型能力评估与训练。"
-        data-en="<b>divercctask</b>: tasks collected from what colleagues in different specialities actually do at work &mdash; front-end and back-end development, UI and game design, client development, model training &mdash; used to evaluate and train coding ability."></li>
+    <li data-zh="<b>DiverseCC</b>：收集公司内部各专业员工办公所涉及的垂类方向题目，例如前后端开发、UI 与游戏设计、客户端开发、模型训练，用于 coding 方向的模型能力评估与训练。"
+        data-en="<b>DiverseCC</b>: tasks collected from what colleagues in different specialities actually do at work &mdash; front-end and back-end development, UI and game design, client development, model training &mdash; used to evaluate and train coding ability."></li>
     <li data-zh="<b>cross-source multi-file search</b>：跨来源、多文件的检索任务。材料散在代码仓库、文档、邮件和聊天记录里，答案要交叉核对几份材料才定得下来。"
         data-en="<b>cross-source multi-file search</b>: the material sits across a repo, documents, mail and chat, and the answer only settles once several sources agree."></li>
     <li data-zh="<b>音视频编辑任务评测</b>：链接后续补上。"
         data-en="<b>Audio and video editing evaluation</b>: link to follow."></li>
   </ul>
-
-  <p data-zh="题目上线前要过两道闸：参考解拿满分，空答得 0。空答能拿分，说明题里有送分项。出分之后先看分项再看总分：所有模型都拿不到的那一项，通常是判分有问题，不是题太难；一项突然全员接近满分，多半是材料里把答案写出来了。"
-     data-en="Two gates before a task ships: the reference solution must score full marks and an empty answer must score zero &mdash; if an empty answer earns points, the grader is giving them away. Once scores come in, per-item numbers come before the total: an item nobody can earn is usually a broken grader rather than a hard task, and an item everybody suddenly aces usually means the answer leaked into the material."></p>
 </section>
 
 <section>
