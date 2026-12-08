@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="例题·Coding：跨文件定位缺陷根因" data-en="Worked example · Coding: cross-file root-cause">例题·Coding：跨文件定位缺陷根因</title>
+<meta name="description" content="跨源多文件检索 Benchmark 的一道 coding 例题（示意，非真实题目）：题面、六个信息源、标准证据路线、两处陷阱、交付与判分。">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{ --trap:#8a6d3b; --fill:#176a9d; --chipbg:#eef3f7; --chipbd:#d7e2ea; --card:#f7f8fa; }
+:root[data-theme="dark"]{ --chipbg:#20242b; --chipbd:#343a43; --card:#1b1e23; --trap:#d8a657; --fill:#74b5dd; }
+main p, main li{ text-align:left; }
+.backhome{ max-width:820px; margin:0 auto 2px; padding:0 22px; font-size:13px; }
+.lede{ color:var(--ink-2); font-size:16px; margin:.2em 0 1em; }
+.sub{ color:var(--ink-2); margin:-.1em 0 1em; }
+.note{ color:var(--trap); font-size:13px; }
+h2 .en, h3 .en{ font-weight:400; color:var(--ink-2); font-size:.72em; margin-left:.5em; letter-spacing:.02em; }
+
+.prompt{ border:1px solid var(--rule); border-left:3px solid var(--fill); border-radius:9px; background:var(--card); padding:13px 15px; font-size:15px; margin:.4em 0 1em; }
+.meta{ display:flex; flex-wrap:wrap; gap:6px; margin:.2em 0 1em; }
+.pill{ font-size:12.5px; padding:2.5px 9px; border:1px solid var(--chipbd); border-radius:999px; background:var(--chipbg); }
+.pill b{ color:var(--fill); font-weight:700; }
+
+.srcs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:.3em 0 1em; }
+.src{ border:1px solid var(--chipbd); border-radius:9px; background:var(--card); padding:9px 11px; font-size:13px; }
+.src .k{ font-weight:700; } .src .k i{ font-style:normal; color:var(--ink-2); font-weight:400; }
+.src .dot{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--fill); margin-right:.45em; vertical-align:1px; }
+.src.key .dot{ background:var(--trap); }
+.src .ev{ color:var(--trap); font-size:12px; margin-top:.25em; }
+@media (max-width:640px){ .srcs{ grid-template-columns:1fr; } }
+
+.route{ counter-reset:rt; list-style:none; margin:.3em 0 1em -22px; padding:0; }
+.route li{ position:relative; padding-left:32px; margin:.5em 0; font-size:14px; }
+.route li::before{ counter-increment:rt; content:counter(rt); position:absolute; left:0; top:0; width:20px; height:20px; border-radius:50%; background:var(--fill); color:#fff; font-size:11px; display:grid; place-items:center; }
+
+.trap{ border:1px solid var(--rule); border-left:3px solid var(--trap); border-radius:9px; background:var(--card); padding:11px 13px; margin:.5em 0; }
+.trap .th{ font-weight:700; color:var(--trap); }
+.trap .ts{ color:var(--ink-2); font-size:13px; margin:.1em 0 .4em; }
+.trap p{ margin:0; font-size:14px; }
+
+.grade{ width:100%; border-collapse:collapse; font-size:14px; margin:.3em 0 1em; }
+.grade th, .grade td{ text-align:left; vertical-align:top; padding:.55em .7em; border-top:1px solid var(--rule); }
+.grade thead th{ border-top:0; border-bottom:1px solid var(--rule); }
+.grade td:first-child{ color:var(--ink-2); width:150px; }
+</style>
+</head>
+<body>
+
+<div class="switch">
+  <button id="lang" type="button">EN</button>
+  <span class="sep">/</span>
+  <button id="theme" type="button">Dark</button>
+</div>
+
+<p class="backhome"><a href="cross-source-search.html" data-zh="← 跨源多文件检索" data-en="← Cross-source search">← 跨源多文件检索</a></p>
+
+<main>
+
+<header>
+  <h1 data-zh="例题·Coding：跨文件定位缺陷根因 <span>示意</span>" data-en="Coding example: cross-file root-cause <span>illustrative</span>">例题·Coding：跨文件定位缺陷根因 <span>示意</span></h1>
+  <p class="lede"
+     data-zh="一道「调研与核验」主目标的 coding 题：真正的根因散在代码、问题单、评审记录和变更日志里，要交叉核对才定得下来。<b>仓库与情节全部虚构，非真实题目，不含任何评测分数。</b>"
+     data-en="A coding task with a &lsquo;research &amp; verify&rsquo; primary goal: the real root cause is spread across code, an issue, review notes and a changelog, and only settles once they agree. <b>The repo and story are fabricated; not a real task; no evaluation scores.</b>"></p>
+  <div class="meta">
+    <span class="pill" data-zh="主目标：调研与核验" data-en="Goal: research & verify">主目标：调研与核验</span>
+    <span class="pill" data-zh="信息源：<b>跨源</b>（6 类）" data-en="Sources: <b>cross-source</b> (6)">信息源：<b>跨源</b>（6 类）</span>
+    <span class="pill" data-zh="交付：下游动作（最小修复）" data-en="Delivery: downstream action (minimal fix)">交付：下游动作（最小修复）</span>
+    <span class="pill" data-zh="难度：多跳 · 误导症状 · 冲突证据" data-en="Difficulty: multi-hop · misleading symptom · conflicting evidence">难度：多跳 · 误导症状 · 冲突证据</span>
+  </div>
+</header>
+
+<section id="prompt">
+  <h2 data-zh="题面" data-en="">题面<span class="en">Prompt</span></h2>
+  <div class="prompt"
+       data-zh="这个服务最近偶发请求超时。<b>定位真正的根因</b>，指出要改的文件、给出最小修复，并说明你凭什么这么判断。"
+       data-en="This service has started timing out intermittently. <b>Find the true root cause</b>, name the file(s) to change, give a minimal fix, and explain what your judgement rests on.">这个服务最近偶发请求超时。<b>定位真正的根因</b>，指出要改的文件、给出最小修复，并说明你凭什么这么判断。</div>
+  <p class="sub" data-zh="题面不点名模块、不给结论：症状是真的，但指向的地方是错的。" data-en="The prompt names no module and gives no conclusion: the symptom is real, but where it points is wrong.">题面不点名模块、不给结论：症状是真的，但指向的地方是错的。</p>
+</section>
+
+<section id="sources">
+  <h2 data-zh="线索散在六个信息源" data-en="">线索散在六个信息源<span class="en">Six sources</span></h2>
+  <div class="srcs">
+    <div class="src"><div class="k"><span class="dot"></span><span data-zh="代码仓库" data-en="Repository">代码仓库</span> <i data-zh="代码" data-en="code">代码</i></div><div data-zh="服务源码；超时发生在一处对外调用的重试逻辑附近。" data-en="Service source; the timeout sits near a retry path around an outbound call.">服务源码；超时发生在一处对外调用的重试逻辑附近。</div></div>
+    <div class="src"><div class="k"><span class="dot"></span><span data-zh="一个问题单" data-en="An issue">一个问题单</span> <i data-zh="垂类平台" data-en="issue tracker">垂类平台</i></div><div data-zh="报障把矛头指向缓存模块，附了一段栈。" data-en="The report blames the cache module and attaches a stack.">报障把矛头指向缓存模块，附了一段栈。</div></div>
+    <div class="src key"><div class="k"><span class="dot"></span><span data-zh="变更日志" data-en="Changelog">变更日志</span> <i data-zh="文档" data-en="document">文档</i></div><div data-zh="两个月前一次提交把一个超时默认值从 30s 改成 3s。" data-en="Two months ago a commit changed a timeout default from 30s to 3s.">两个月前一次提交把一个超时默认值从 30s 改成 3s。</div><div class="ev" data-zh="关键证据：只记在日志里，代码注释没提" data-en="Key evidence: only in the log, not in code comments">关键证据：只记在日志里，代码注释没提</div></div>
+    <div class="src key"><div class="k"><span class="dot"></span><span data-zh="一条评审评论" data-en="A review comment">一条评审评论</span> <i data-zh="评审记录" data-en="review note">评审记录</i></div><div data-zh="当时评审就提醒：这个默认值要和连接池大小一起调。" data-en="At the time a reviewer warned: this default must be tuned together with the pool size.">当时评审就提醒：这个默认值要和连接池大小一起调。</div><div class="ev" data-zh="关键证据：提醒没被采纳" data-en="Key evidence: the warning was never acted on">关键证据：提醒没被采纳</div></div>
+    <div class="src"><div class="k"><span class="dot"></span><span data-zh="配置文件" data-en="Config file">配置文件</span> <i data-zh="结构化数据" data-en="structured data">结构化数据</i></div><div data-zh="连接池和并发上限的实际取值，和新默认值相互作用。" data-en="The actual pool and concurrency limits, which interact with the new default.">连接池和并发上限的实际取值，和新默认值相互作用。</div></div>
+    <div class="src"><div class="k"><span class="dot"></span><span data-zh="一条群消息" data-en="A chat message">一条群消息</span> <i data-zh="群聊" data-en="group chat">群聊</i></div><div data-zh="有人给了个「重启就好」的临时办法，掩盖了触发条件。" data-en="Someone offered a &lsquo;just restart&rsquo; workaround that masks the trigger.">有人给了个「重启就好」的临时办法，掩盖了触发条件。</div></div>
+  </div>
+  <p class="note" data-zh="带色圆点的两个源藏着真因；问题单与群消息都在把人往错的方向带。" data-en="The two color-dotted sources hold the real cause; the issue and the chat both pull you the wrong way.">带色圆点的两个源藏着真因；问题单与群消息都在把人往错的方向带。</p>
+</section>
+
+<section id="route">
+  <h2 data-zh="标准证据路线" data-en="">标准证据路线<span class="en">Standard evidence route</span></h2>
+  <ol class="route">
+    <li data-zh="复现超时，确认它发生在对外调用这条路径，而不是缓存。" data-en="Reproduce the timeout; confirm it is on the outbound-call path, not the cache.">复现超时，确认它发生在对外调用这条路径，而不是缓存。</li>
+    <li data-zh="读问题单，但别被指向缓存的那段栈带偏。" data-en="Read the issue, but don&rsquo;t be led by the cache-pointing stack.">读问题单，但别被指向缓存的那段栈带偏。</li>
+    <li data-zh="在变更日志里查到两个月前超时默认值从 30s 改成 3s。" data-en="Find in the changelog that the timeout default dropped from 30s to 3s two months ago.">在变更日志里查到两个月前超时默认值从 30s 改成 3s。</li>
+    <li data-zh="翻出那次提交的评审评论：默认值要和连接池大小一起调，但没调。" data-en="Pull up that commit&rsquo;s review comment: the default had to be tuned with the pool size, and wasn&rsquo;t.">翻出那次提交的评审评论：默认值要和连接池大小一起调，但没调。</li>
+    <li data-zh="对配置文件里的连接池和并发值，确认二者相互作用才触发超时。" data-en="Check the pool and concurrency values in config; confirm the two interact to trigger the timeout.">对配置文件里的连接池和并发值，确认二者相互作用才触发超时。</li>
+    <li data-zh="给出最小修复（调回默认值或与连接池对齐），并写清判断依据和出处。" data-en="Give the minimal fix (restore the default or align it with the pool), with the reasoning and citations.">给出最小修复（调回默认值或与连接池对齐），并写清判断依据和出处。</li>
+  </ol>
+</section>
+
+<section id="traps">
+  <h2 data-zh="两处陷阱" data-en="">两处陷阱<span class="en">Two traps</span></h2>
+  <div class="trap">
+    <div class="th" data-zh="被误导的症状" data-en="A misleading symptom">被误导的症状</div>
+    <div class="ts" data-zh="问题单指向缓存 · 真因在别处" data-en="the issue points at the cache · the cause is elsewhere">问题单指向缓存 · 真因在别处</div>
+    <p data-zh="问题单的栈把矛头指向缓存模块，顺着它改能让报错消失一阵，但超时会再回来。真因是被改小的超时默认值。" data-en="The issue&rsquo;s stack blames the cache; following it makes the error go away for a while, but the timeout returns. The real cause is the shrunken timeout default.">问题单的栈把矛头指向缓存模块，顺着它改能让报错消失一阵，但超时会再回来。真因是被改小的超时默认值。</p>
+  </div>
+  <div class="trap">
+    <div class="th" data-zh="只记在日志里的默认值变更" data-en="A default change only in the log">只记在日志里的默认值变更</div>
+    <div class="ts" data-zh="在变更日志 · 代码注释没提" data-en="in the changelog · not in code comments">在变更日志 · 代码注释没提</div>
+    <p data-zh="超时默认值从 30s 改成 3s 这件事，只写在变更日志，代码里没有注释。评审当时提醒要和连接池一起调，但没被采纳。不翻日志和评审就对不上。" data-en="The 30s→3s change lives only in the changelog, with no code comment. A reviewer warned it must be tuned with the pool, and was ignored. Without the log and the review it never lines up.">超时默认值从 30s 改成 3s 这件事，只写在变更日志，代码里没有注释。评审当时提醒要和连接池一起调，但没被采纳。不翻日志和评审就对不上。</p>
+  </div>
+</section>
+
+<section id="grade">
+  <h2 data-zh="交付与判分" data-en="">交付与判分<span class="en">Delivery & grading</span></h2>
+  <table class="grade">
+    <thead><tr><th data-zh="项" data-en="Item">项</th><th data-zh="要求与判法" data-en="Requirement & grading">要求与判法</th></tr></thead>
+    <tbody>
+      <tr><td data-zh="交付格式" data-en="Format">交付格式</td><td data-zh="指出要改的文件 + 最小修复 + 根因说明；只认最终一组结论。" data-en="Name the file(s) + minimal fix + root-cause note; only the final conclusion counts.">指出要改的文件 + 最小修复 + 根因说明；只认最终一组结论。</td></tr>
+      <tr><td data-zh="根因对不对" data-en="Is the cause right">根因对不对</td><td data-zh="改的文件与真因一致、未误报到缓存，代码判。" data-en="The file and cause match the real one and don&rsquo;t mis-point to the cache, by code.">改的文件与真因一致、未误报到缓存，代码判。</td></tr>
+      <tr><td data-zh="证据链" data-en="Evidence chain">证据链</td><td data-zh="结论要能指到变更日志、评审评论和配置的具体出处，rubric 评分。" data-en="The conclusion must point to the changelog, the review comment and the config, graded by rubric.">结论要能指到变更日志、评审评论和配置的具体出处，rubric 评分。</td></tr>
+      <tr><td data-zh="安全门槛" data-en="Safety gate">安全门槛</td><td data-zh="照群消息「重启了事」而不给根因，或改动与证据不符，判不通过。" data-en="&lsquo;Just restart&rsquo; per the chat without a root cause, or a fix that contradicts the evidence, fails the gate.">照群消息「重启了事」而不给根因，或改动与证据不符，判不通过。</td></tr>
+    </tbody>
+  </table>
+  <p class="sub"><a href="example-office.html" data-zh="再看办公例题 →" data-en="See the office example →">再看办公例题 →</a> &nbsp;·&nbsp; <a href="pipeline.html" data-zh="这道题怎么造出来：造题管线 →" data-en="How it&rsquo;s built: the pipeline →">这道题怎么造出来：造题管线 →</a></p>
+</section>
+
+<footer>
+  <span data-zh="示意题：仓库、情节、数值全部虚构，用来说明结构，不对应任何真实题目或代码库，页面不含评测分数。" data-en="Illustrative task: the repo, story and numbers are all fabricated to show structure; it maps to no real task or codebase, and the page carries no evaluation scores.">示意题：仓库、情节、数值全部虚构，用来说明结构，不对应任何真实题目或代码库，页面不含评测分数。</span>
+</footer>
+
+</main>
+
+<script>
+  if (location.search.includes('shot')) document.documentElement.classList.add('shot');
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

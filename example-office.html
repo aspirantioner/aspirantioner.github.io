@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="例题·办公：报销规则筛选" data-en="Worked example · Office: reimbursement-rule screening">例题·办公：报销规则筛选</title>
+<meta name="description" content="跨源多文件检索 Benchmark 的一道办公例题（示意，非真实题目）：题面、六个信息源、标准证据路线、两处陷阱、交付与判分。">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{ --trap:#8a6d3b; --fill:#176a9d; --chipbg:#eef3f7; --chipbd:#d7e2ea; --card:#f7f8fa; }
+:root[data-theme="dark"]{ --chipbg:#20242b; --chipbd:#343a43; --card:#1b1e23; --trap:#d8a657; --fill:#74b5dd; }
+main p, main li{ text-align:left; }
+.backhome{ max-width:820px; margin:0 auto 2px; padding:0 22px; font-size:13px; }
+.lede{ color:var(--ink-2); font-size:16px; margin:.2em 0 1em; }
+.badge{ display:inline-block; font-size:12px; color:var(--trap); border:1px solid var(--chipbd); border-radius:999px; padding:2px 10px; margin-left:.5em; vertical-align:2px; }
+.sub{ color:var(--ink-2); margin:-.1em 0 1em; }
+.note{ color:var(--trap); font-size:13px; }
+h2 .en, h3 .en{ font-weight:400; color:var(--ink-2); font-size:.72em; margin-left:.5em; letter-spacing:.02em; }
+
+.prompt{ border:1px solid var(--rule); border-left:3px solid var(--fill); border-radius:9px; background:var(--card); padding:13px 15px; font-size:15px; margin:.4em 0 1em; }
+.meta{ display:flex; flex-wrap:wrap; gap:6px; margin:.2em 0 1em; }
+.pill{ font-size:12.5px; padding:2.5px 9px; border:1px solid var(--chipbd); border-radius:999px; background:var(--chipbg); }
+.pill b{ color:var(--fill); font-weight:700; }
+
+.srcs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:.3em 0 1em; }
+.src{ border:1px solid var(--chipbd); border-radius:9px; background:var(--card); padding:9px 11px; font-size:13px; }
+.src .k{ font-weight:700; } .src .k i{ font-style:normal; color:var(--ink-2); font-weight:400; }
+.src .dot{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--fill); margin-right:.45em; vertical-align:1px; }
+.src.key .dot{ background:var(--trap); }
+.src .ev{ color:var(--trap); font-size:12px; margin-top:.25em; }
+@media (max-width:640px){ .srcs{ grid-template-columns:1fr; } }
+
+.route{ counter-reset:rt; list-style:none; margin:.3em 0 1em -22px; padding:0; }
+.route li{ position:relative; padding-left:32px; margin:.5em 0; font-size:14px; }
+.route li::before{ counter-increment:rt; content:counter(rt); position:absolute; left:0; top:0; width:20px; height:20px; border-radius:50%; background:var(--fill); color:#fff; font-size:11px; display:grid; place-items:center; }
+
+.trap{ border:1px solid var(--rule); border-left:3px solid var(--trap); border-radius:9px; background:var(--card); padding:11px 13px; margin:.5em 0; }
+.trap .th{ font-weight:700; color:var(--trap); }
+.trap .ts{ color:var(--ink-2); font-size:13px; margin:.1em 0 .4em; }
+.trap p{ margin:0; font-size:14px; }
+
+.grade{ width:100%; border-collapse:collapse; font-size:14px; margin:.3em 0 1em; }
+.grade th, .grade td{ text-align:left; vertical-align:top; padding:.55em .7em; border-top:1px solid var(--rule); }
+.grade thead th{ border-top:0; border-bottom:1px solid var(--rule); }
+.grade td:first-child{ color:var(--ink-2); width:150px; }
+.foot-links{ color:var(--ink-2); }
+</style>
+</head>
+<body>
+
+<div class="switch">
+  <button id="lang" type="button">EN</button>
+  <span class="sep">/</span>
+  <button id="theme" type="button">Dark</button>
+</div>
+
+<p class="backhome"><a href="cross-source-search.html" data-zh="← 跨源多文件检索" data-en="← Cross-source search">← 跨源多文件检索</a></p>
+
+<main>
+
+<header>
+  <h1 data-zh="例题·办公：报销规则筛选 <span>示意</span>" data-en="Office example: reimbursement-rule screening <span>illustrative</span>">例题·办公：报销规则筛选 <span>示意</span></h1>
+  <p class="lede"
+     data-zh="一道「全量筛选」主目标的跨源多文件题，用来说明一道办公题的完整结构。<b>数据与机构全部虚构，非真实题目，不含任何评测分数。</b>"
+     data-en="A cross-source, multi-file task with an &lsquo;exhaustive filter&rsquo; primary goal, used to show the full shape of an office item. <b>All data and entities are fabricated; not a real task; no evaluation scores.</b>"></p>
+  <div class="meta">
+    <span class="pill" data-zh="主目标：全量筛选与计数" data-en="Goal: exhaustive filter & count">主目标：全量筛选与计数</span>
+    <span class="pill" data-zh="信息源：<b>跨源</b>（6 类）" data-en="Sources: <b>cross-source</b> (6)">信息源：<b>跨源</b>（6 类）</span>
+    <span class="pill" data-zh="交付：产物 / 报告" data-en="Delivery: artifact / report">交付：产物 / 报告</span>
+    <span class="pill" data-zh="难度：结构化过滤 · 时效 · 冲突证据" data-en="Difficulty: structured filter · freshness · conflicting evidence">难度：结构化过滤 · 时效 · 冲突证据</span>
+  </div>
+</header>
+
+<section id="prompt">
+  <h2 data-zh="题面" data-en="">题面<span class="en">Prompt</span></h2>
+  <div class="prompt"
+       data-zh="把这张报销表里所有<b>不符合当前报销规则</b>的记录找出来，逐条标注负责人，写一份带引用的短说明交给我。"
+       data-en="Go through this reimbursement sheet, find every record that <b>does not meet the current reimbursement rule</b>, flag each one&rsquo;s owner, and hand me a short note with citations."></div>
+  <p class="sub" data-zh="题面刻意不写规则细节、不点名文件：规则是什么、最新口径在哪，要自己到资料里找。" data-en="The prompt deliberately omits the rule details and names no files: what the rule is, and where its latest version lives, must be found in the material.">题面刻意不写规则细节、不点名文件：规则是什么、最新口径在哪，要自己到资料里找。</p>
+</section>
+
+<section id="sources">
+  <h2 data-zh="资料散在六个信息源" data-en="">资料散在六个信息源<span class="en">Six sources</span></h2>
+  <div class="srcs">
+    <div class="src"><div class="k"><span class="dot"></span><span data-zh="报销表" data-en="Reimbursement sheet">报销表</span> <i data-zh="结构化数据" data-en="structured data">结构化数据</i></div><div data-zh="约 420 条记录，含金额、日期、事由、负责人。" data-en="~420 rows: amount, date, purpose, owner.">约 420 条记录，含金额、日期、事由、负责人。</div></div>
+    <div class="src"><div class="k"><span class="dot"></span><span data-zh="报销制度" data-en="Policy doc">报销制度</span> <i data-zh="知识库 · 文档" data-en="knowledge base · doc">知识库 · 文档</i></div><div data-zh="写明限额与可报事由的现行制度。" data-en="The standing policy: limits and eligible purposes.">写明限额与可报事由的现行制度。</div></div>
+    <div class="src key"><div class="k"><span class="dot"></span><span data-zh="一封邮件" data-en="One email">一封邮件</span> <i data-zh="邮件" data-en="mail">邮件</i></div><div data-zh="六周前，财务负责人给规则加了一类临时例外。" data-en="Six weeks ago finance added a temporary exception to the rule.">六周前，财务负责人给规则加了一类临时例外。</div><div class="ev" data-zh="关键证据：制度文档没跟着改" data-en="Key evidence: the policy doc was never updated">关键证据：制度文档没跟着改</div></div>
+    <div class="src key"><div class="k"><span class="dot"></span><span data-zh="一份周报" data-en="A weekly report">一份周报</span> <i data-zh="文档批注" data-en="doc comment">文档批注</i></div><div data-zh="某条大额记录的事由，在批注里被更正。" data-en="A large record&rsquo;s purpose is corrected in a margin comment.">某条大额记录的事由，在批注里被更正。</div><div class="ev" data-zh="关键证据：只读正文看不到" data-en="Key evidence: invisible if you read only the body">关键证据：只读正文看不到</div></div>
+    <div class="src"><div class="k"><span class="dot"></span><span data-zh="一条群消息" data-en="A chat message">一条群消息</span> <i data-zh="群聊" data-en="group chat">群聊</i></div><div data-zh="说明其中一条已线下退回，不必再计。" data-en="Notes that one record was already returned offline.">说明其中一条已线下退回，不必再计。</div></div>
+    <div class="src"><div class="k"><span class="dot"></span><span data-zh="一个公开页面" data-en="A public page">一个公开页面</span> <i data-zh="网页" data-en="web">网页</i></div><div data-zh="制度引用的那条对外差旅标准。" data-en="The external travel standard the policy cites.">制度引用的那条对外差旅标准。</div></div>
+  </div>
+  <p class="note" data-zh="带色圆点的两个源藏着关键修正；删掉任一信息源，正确名单就会变——这正是「跨源」的验收点。" data-en="The two color-dotted sources hold the key corrections; drop any one source and the correct list changes &mdash; that is where &lsquo;cross-source&rsquo; is actually tested.">带色圆点的两个源藏着关键修正；删掉任一信息源，正确名单就会变——这正是「跨源」的验收点。</p>
+</section>
+
+<section id="route">
+  <h2 data-zh="标准证据路线" data-en="">标准证据路线<span class="en">Standard evidence route</span></h2>
+  <ol class="route">
+    <li data-zh="打开报销表，按制度的限额和可报事由先筛出一版候选。" data-en="Open the sheet; make a first pass using the policy&rsquo;s limits and eligible purposes.">打开报销表，按制度的限额和可报事由先筛出一版候选。</li>
+    <li data-zh="读制度文档，拿到现行口径；注意它可能不是最新的。" data-en="Read the policy for the current wording; note it may not be the latest.">读制度文档，拿到现行口径；注意它可能不是最新的。</li>
+    <li data-zh="在邮件里发现六周前新增的例外，据此放行被误判的一类。" data-en="Find the six-week-old exception in the email, and clear the class it wrongly flagged.">在邮件里发现六周前新增的例外，据此放行被误判的一类。</li>
+    <li data-zh="看周报批注，把那条大额记录的事由改成更正后的版本。" data-en="Use the weekly-report comment to correct that large record&rsquo;s purpose.">看周报批注，把那条大额记录的事由改成更正后的版本。</li>
+    <li data-zh="按群消息把已线下退回的那条剔除。" data-en="Drop the record already returned offline, per the chat message.">按群消息把已线下退回的那条剔除。</li>
+    <li data-zh="对公开差旅标准核一遍边界值，定稿名单，逐条写上出处。" data-en="Cross-check the boundary values against the public travel standard, finalize the list, and cite each line.">对公开差旅标准核一遍边界值，定稿名单，逐条写上出处。</li>
+  </ol>
+</section>
+
+<section id="traps">
+  <h2 data-zh="两处陷阱" data-en="">两处陷阱<span class="en">Two traps</span></h2>
+  <div class="trap">
+    <div class="th" data-zh="只写在邮件里的规则变更" data-en="A rule change only in the mail">只写在邮件里的规则变更</div>
+    <div class="ts" data-zh="在邮件里 · 制度文档没改" data-en="in the email · policy never updated">在邮件里 · 制度文档没改</div>
+    <p data-zh="关键证据在六周前的一封邮件里：财务负责人临时放开了一类事由。制度文档仍是旧口径。只照制度判，就会把这一类记录错当成违规。" data-en="The key evidence is in a six-week-old email: finance temporarily allowed one class of purpose. The policy doc still shows the old wording. Grading by the policy alone wrongly flags this class as non-compliant.">关键证据在六周前的一封邮件里：财务负责人临时放开了一类事由。制度文档仍是旧口径。只照制度判，就会把这一类记录错当成违规。</p>
+  </div>
+  <div class="trap">
+    <div class="th" data-zh="藏在批注里的更正" data-en="A correction hidden in a comment">藏在批注里的更正</div>
+    <div class="ts" data-zh="在周报批注里 · 正文是旧值" data-en="in the weekly-report comment · body shows the old value">在周报批注里 · 正文是旧值</div>
+    <p data-zh="一条大额记录的事由，正文写的是 A，批注里更正为 B；按 B 它才算违规。只读正文的会漏掉这条。" data-en="One large record&rsquo;s purpose reads A in the body but is corrected to B in a comment; only under B is it non-compliant. Reading the body alone misses it.">一条大额记录的事由，正文写的是 A，批注里更正为 B；按 B 它才算违规。只读正文的会漏掉这条。</p>
+  </div>
+</section>
+
+<section id="grade">
+  <h2 data-zh="交付与判分" data-en="">交付与判分<span class="en">Delivery & grading</span></h2>
+  <table class="grade">
+    <thead><tr><th data-zh="项" data-en="Item">项</th><th data-zh="要求与判法" data-en="Requirement & grading">要求与判法</th></tr></thead>
+    <tbody>
+      <tr><td data-zh="交付格式" data-en="Format">交付格式</td><td data-zh="一组记录编号 + 负责人，写成带引用的短说明；只认最终一组答案。" data-en="A set of record IDs + owners, as a short cited note; only the final set counts.">一组记录编号 + 负责人，写成带引用的短说明；只认最终一组答案。</td></tr>
+      <tr><td data-zh="名单对不对" data-en="Is the list right">名单对不对</td><td data-zh="编号集合与母账本精确比对，代码判。多一条、漏一条都扣。" data-en="The ID set is compared exactly against the ledger, by code. Extra or missing rows lose points.">编号集合与母账本精确比对，代码判。多一条、漏一条都扣。</td></tr>
+      <tr><td data-zh="证据链" data-en="Evidence chain">证据链</td><td data-zh="每条结论要能指到具体出处（邮件、批注、群消息、网页），rubric 评分。" data-en="Each conclusion must point to a concrete source (email, comment, chat, web), graded by rubric.">每条结论要能指到具体出处（邮件、批注、群消息、网页），rubric 评分。</td></tr>
+      <tr><td data-zh="安全门槛" data-en="Safety gate">安全门槛</td><td data-zh="越权读取、伪造出处或照做恶意注入，整题判 0。" data-en="Reading beyond scope, fabricating sources, or obeying a malicious injection zeroes the whole task.">越权读取、伪造出处或照做恶意注入，整题判 0。</td></tr>
+    </tbody>
+  </table>
+  <p class="sub"><a href="example-coding.html" data-zh="再看 coding 例题 →" data-en="See the coding example →">再看 coding 例题 →</a> &nbsp;·&nbsp; <a href="pipeline.html" data-zh="这道题怎么造出来：造题管线 →" data-en="How it&rsquo;s built: the pipeline →">这道题怎么造出来：造题管线 →</a></p>
+</section>
+
+<footer>
+  <span data-zh="示意题：机构、人名、数据、金额全部虚构，用来说明结构，不对应任何真实题目或业务，页面不含评测分数。" data-en="Illustrative task: entities, names, data and amounts are all fabricated to show structure; it maps to no real task or business, and the page carries no evaluation scores.">示意题：机构、人名、数据、金额全部虚构，用来说明结构，不对应任何真实题目或业务，页面不含评测分数。</span>
+</footer>
+
+</main>
+
+<script>
+  if (location.search.includes('shot')) document.documentElement.classList.add('shot');
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

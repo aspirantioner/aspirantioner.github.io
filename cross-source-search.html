@@ -11,6 +11,22 @@
 :root{ --trap:#8a6d3b; --fill:#176a9d; --chipbg:#eef3f7; --chipbd:#d7e2ea; --card:#f7f8fa; }
 :root[data-theme="dark"]{ --chipbg:#20242b; --chipbd:#343a43; --card:#1b1e23; --trap:#d8a657; --fill:#74b5dd; }
 
+/* left-align all prose on this page (override site.css justify) */
+main p, main li{ text-align:left; }
+
+/* pie / donut distribution charts for the five control axes */
+.axgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(304px,1fr)); gap:18px 22px; margin:.6em 0 1em; }
+.axh{ font-weight:700; font-size:15px; margin-bottom:.55em; }
+.axbody{ display:flex; gap:15px; align-items:center; }
+.donut{ width:116px; height:116px; border-radius:50%; flex:0 0 auto;
+  -webkit-mask:radial-gradient(circle, transparent 52%, #000 53%); mask:radial-gradient(circle, transparent 52%, #000 53%); }
+.legend{ list-style:none; margin:0; padding:0; flex:1 1 auto; min-width:0; display:grid; gap:3px; }
+.legend li{ display:grid; grid-template-columns:12px 1fr auto; align-items:center; gap:8px; font-size:12.5px; margin:0; }
+.legend i{ width:11px; height:11px; border-radius:3px; display:block; }
+.legend span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.legend b{ font-weight:700; color:var(--ink-2); font-variant-numeric:tabular-nums; }
+.axnote{ color:var(--ink-2); font-size:12px; margin-top:.55em; }
+
 .backhome{ max-width:820px; margin:0 auto 2px; padding:0 22px; font-size:13px; }
 .lede{ color:var(--ink-2); font-size:17px; margin:.2em 0 1.1em; }
 .anchors{ display:flex; flex-wrap:wrap; gap:.2em .1em; margin:.2em 0 1.4em; font-size:14px; }
@@ -103,6 +119,18 @@
   width:19px; height:19px; border-radius:50%; border:1.5px solid var(--fill); color:var(--fill);
   font-size:12px; display:grid; place-items:center; }
 
+/* worked-example / pipeline teaser link-cards */
+.cards2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:.5em 0 1em; }
+.lcard{ display:block; border:1px solid var(--rule); border-radius:11px; background:var(--card); padding:15px 16px; color:inherit; transition:border-color .15s var(--ease); }
+.lcard:hover{ border-color:var(--fill); color:inherit; }
+.lcard .lk{ font-weight:700; font-size:15px; }
+.lcard .lk .tk{ color:var(--ink-2); font-weight:400; font-size:.86em; margin-left:.4em; }
+.lcard .lt{ color:var(--ink-2); font-size:13.5px; margin:.4em 0 .55em; }
+.lcard .srcline{ font-size:12px; color:var(--ink-2); margin-bottom:.55em; }
+.lcard .srcline b{ color:var(--trap); font-weight:400; }
+.lcard .go{ color:var(--fill); font-size:13.5px; font-weight:700; }
+@media (max-width:640px){ .cards2{ grid-template-columns:1fr; } }
+
 h2 .en, h3 .en{ font-weight:400; color:var(--ink-2); font-size:.74em; margin-left:.5em; letter-spacing:.02em; }
 </style>
 </head>
@@ -127,9 +155,8 @@ h2 .en, h3 .en{ font-weight:400; color:var(--ink-2); font-size:.74em; margin-lef
   <nav class="anchors">
     <a href="#background" data-zh="项目背景" data-en="Background">项目背景</a><span class="sep">·</span>
     <a href="#taxonomy" data-zh="任务分类" data-en="Taxonomy">任务分类</a><span class="sep">·</span>
-    <a href="#example" data-zh="一道题长什么样" data-en="A task">一道题长什么样</a><span class="sep">·</span>
-    <a href="#pipeline" data-zh="造题管线" data-en="Pipeline">造题管线</a><span class="sep">·</span>
-    <a href="#evolve" data-zh="自进化" data-en="Self-evolving">自进化</a>
+    <a href="#examples" data-zh="例题示范" data-en="Worked examples">例题示范</a><span class="sep">·</span>
+    <a href="#pipeline" data-zh="造题管线" data-en="Pipeline">造题管线</a>
   </nav>
 </header>
 
@@ -196,114 +223,61 @@ h2 .en, h3 .en{ font-weight:400; color:var(--ink-2); font-size:.74em; margin-lef
   <p class="note" data-zh="主目标决定一道题的核心验收逻辑与主评分切片——互斥，一题只属于一个。" data-en="The primary goal fixes a task&rsquo;s core acceptance logic and main scoring slice &mdash; mutually exclusive, one per task.">主目标决定一道题的核心验收逻辑与主评分切片——互斥，一题只属于一个。</p>
 
   <h3 data-zh="五组正交控制轴" data-en="">五组正交控制轴<span class="en">Five control axes</span></h3>
-  <div class="axes">
-    <div class="axrow">
-      <div class="h" data-zh="信息源轴" data-en="Source">信息源轴</div>
-      <div class="d" data-zh="刻画跨空间选源与多源对账能力。派生：单源 60.7% / 跨源 39.3%。" data-en="Choosing a source across spaces, and reconciling several. Derived: single-source 60.7% / cross-source 39.3%.">刻画跨空间选源与多源对账能力。派生：单源 60.7% / 跨源 39.3%。</div>
-      <div class="chips">
-        <span class="chip"><span data-zh="公开网页" data-en="Public web">公开网页</span><b>50.1</b></span>
-        <span class="chip"><span data-zh="本地工作区" data-en="Local workspace">本地工作区</span><b>45.8</b></span>
-        <span class="chip"><span data-zh="结构化数据" data-en="Structured data">结构化数据</span><b>17.8</b></span>
-        <span class="chip"><span data-zh="垂类平台" data-en="Vertical platform">垂类平台</span><b>14.9</b></span>
-        <span class="chip"><span data-zh="知识库" data-en="Knowledge base">知识库</span><b>13.9</b></span>
-        <span class="chip"><span data-zh="群聊社区" data-en="Social / community">群聊社区</span><b>4.7</b></span>
-      </div>
-    </div>
-
-    <div class="axrow">
-      <div class="h" data-zh="模态轴" data-en="Modality">模态轴</div>
-      <div class="d" data-zh="刻画被检索对象的模态（不是最终输出格式）。" data-en="The modality of the object being retrieved (not the output format).">刻画被检索对象的模态（不是最终输出格式）。</div>
-      <div class="chips">
-        <span class="chip"><span data-zh="文本" data-en="Text">文本</span><b>61.2</b></span>
-        <span class="chip"><span data-zh="数据" data-en="Data">数据</span><b>38.0</b></span>
-        <span class="chip"><span data-zh="文档" data-en="Document">文档</span><b>26.8</b></span>
-        <span class="chip"><span data-zh="代码" data-en="Code">代码</span><b>22.2</b></span>
-        <span class="chip"><span data-zh="图像" data-en="Image">图像</span><b>4.4</b></span>
-        <span class="chip"><span data-zh="视频" data-en="Video">视频</span><b>1.8</b></span>
-        <span class="chip"><span data-zh="地理" data-en="Map">地理</span><b>0.9</b></span>
-        <span class="chip"><span data-zh="音频" data-en="Audio">音频</span><b>0.3</b></span>
-      </div>
-    </div>
-
-    <div class="axrow">
-      <div class="h" data-zh="交互与操作轴" data-en="Interaction & operations">交互与操作轴</div>
-      <div class="d" data-zh="刻画混合工具调用与多步检索链。" data-en="Mixed tool calls and multi-step retrieval chains.">刻画混合工具调用与多步检索链。</div>
-      <div class="chips">
-        <span class="chip"><span data-zh="关键词 / 布尔" data-en="Keyword / Boolean">关键词 / 布尔</span><b>46.3</b></span>
-        <span class="chip"><span data-zh="自然语言" data-en="Natural language">自然语言</span><b>41.1</b></span>
-        <span class="chip"><span data-zh="API / SQL" data-en="API / SQL">API / SQL</span><b>27.0</b></span>
-        <span class="chip"><span data-zh="多跳浏览" data-en="Multi-hop browse">多跳浏览</span><b>22.0</b></span>
-        <span class="chip"><span data-zh="GUI" data-en="GUI">GUI</span><b>15.2</b></span>
-        <span class="chip"><span data-zh="分面 / 视听" data-en="Faceted / AV">分面 / 视听</span><b>2.1</b></span>
-      </div>
-      <div class="chips" style="margin-top:6px">
-        <span class="chip flow" data-zh="操作链：定位 → 查询 → 过滤 → 打开 → 抽取 → 核验 → 对比 → 排序 → 综合" data-en="Op chain: locate → query → filter → open → extract → verify → compare → rank → synthesize">操作链：定位 → 查询 → 过滤 → 打开 → 抽取 → 核验 → 对比 → 排序 → 综合</span>
-      </div>
-    </div>
-
-    <div class="axrow">
-      <div class="h" data-zh="角色与交付轴" data-en="Role & delivery">角色与交付轴</div>
-      <div class="d" data-zh="刻画「检索 → 产物 / 动作」端到端闭环。派生：嵌入式 68.7% / 主任务 31.3%。" data-en="The retrieval → artifact / action loop. Derived: embedded 68.7% / primary 31.3%.">刻画「检索 → 产物 / 动作」端到端闭环。派生：嵌入式 68.7% / 主任务 31.3%。</div>
-      <div class="chips">
-        <span class="chip"><span data-zh="产物 / 报告" data-en="Artifact / report">产物 / 报告</span><b>36.5</b></span>
-        <span class="chip"><span data-zh="答案" data-en="Answer">答案</span><b>28.7</b></span>
-        <span class="chip"><span data-zh="下游动作" data-en="Downstream action">下游动作</span><b>15.1</b></span>
-        <span class="chip"><span data-zh="检索条目" data-en="Retrieved items">检索条目</span><b>14.4</b></span>
-        <span class="chip"><span data-zh="推荐 / 排序" data-en="Ranked recommendation">推荐 / 排序</span><b>5.2</b></span>
-      </div>
-    </div>
-
-    <div class="axrow">
-      <div class="h" data-zh="难度与证据轴" data-en="Difficulty & evidence">难度与证据轴</div>
-      <div class="d" data-zh="用机制定义难度，避免主观的 L1 / L2 / L3；证据要求决定溯源深度。" data-en="Difficulty defined by mechanism, not a subjective L1/L2/L3; the evidence requirement sets how deep provenance must go.">用机制定义难度，避免主观的 L1 / L2 / L3；证据要求决定溯源深度。</div>
-      <div class="chips">
-        <span class="chip"><span data-zh="时效" data-en="Freshness">时效</span><b>34.9</b></span>
-        <span class="chip"><span data-zh="多跳" data-en="Multi-hop">多跳</span><b>32.1</b></span>
-        <span class="chip"><span data-zh="结构化过滤" data-en="Structured filter">结构化过滤</span><b>24.1</b></span>
-        <span class="chip"><span data-zh="检索后动作" data-en="Post-retrieval action">检索后动作</span><b>20.9</b></span>
-        <span class="chip"><span data-zh="权限边界" data-en="Permission boundary">权限边界</span><b>18.9</b></span>
-        <span class="chip"><span data-zh="长上下文" data-en="Long context">长上下文</span><b>16.8</b></span>
-        <span class="chip"><span data-zh="冲突证据" data-en="Conflicting evidence">冲突证据</span><b>8.1</b></span>
-      </div>
-      <div class="chips" style="margin-top:6px">
-        <span class="chip flow"><span data-zh="证据要求：链接" data-en="Evidence: links">证据要求：链接</span><b>38.4</b></span>
-        <span class="chip flow"><span data-zh="可追溯记录" data-en="Traceable records">可追溯记录</span><b>21.3</b></span>
-        <span class="chip flow"><span data-zh="逐条引用" data-en="Claim citations">逐条引用</span><b>11.7</b></span>
-      </div>
-    </div>
-  </div>
+  <p class="sub" style="margin-top:-.3em"
+     data-zh="每组一张饼图，扇区按占比排布。多选轴（可同时命中多类）占比之和超过 100%，扇区按提及份额切分，数字仍是原始占比。"
+     data-en="One pie per axis, slices sized by share. Multi-select axes (several values can co-occur) sum past 100%, so slices are split by share of mentions while the number stays the raw percentage.">每组一张饼图，扇区按占比排布。多选轴（可同时命中多类）占比之和超过 100%，扇区按提及份额切分，数字仍是原始占比。</p>
+  <div class="axgrid" id="axgrid"></div>
+  <script>
+  (function(){
+    var PAL=['#15567a','#1f7aa8','#3b9bbf','#6bb8cf','#9bd0dc','#cfe3e8','#e3d6b0','#d8a657'];
+    var AX=[
+      {zh:'信息源轴',en:'Source',nz:'多选；派生 单源 60.7 / 跨源 39.3',ne:'Multi-select; derived single-source 60.7 / cross-source 39.3',s:[['公开网页','Public web',50.1],['本地工作区','Local workspace',45.8],['结构化数据','Structured data',17.8],['垂类平台','Vertical platform',14.9],['知识库','Knowledge base',13.9],['群聊社区','Social / community',4.7]]},
+      {zh:'模态轴',en:'Modality',nz:'多选；刻画被检索对象的模态',ne:'Multi-select; modality of the retrieved object',s:[['文本','Text',61.2],['数据','Data',38.0],['文档','Document',26.8],['代码','Code',22.2],['图像','Image',4.4],['视频','Video',1.8],['地理','Map',0.9],['音频','Audio',0.3]]},
+      {zh:'交互与操作轴',en:'Interaction & ops',nz:'多选；操作链 定位→查询→过滤→打开→抽取→核验→对比→排序→综合',ne:'Multi-select; chain locate→query→filter→open→extract→verify→compare→rank→synthesize',s:[['关键词 / 布尔','Keyword / Boolean',46.3],['自然语言','Natural language',41.1],['API / SQL','API / SQL',27.0],['多跳浏览','Multi-hop browse',22.0],['GUI','GUI',15.2],['分面 / 视听','Faceted / AV',2.1]]},
+      {zh:'角色与交付轴',en:'Role & delivery',nz:'交付互斥；派生 嵌入式 68.7 / 主任务 31.3',ne:'Delivery is exclusive; derived embedded 68.7 / primary 31.3',s:[['产物 / 报告','Artifact / report',36.5],['答案','Answer',28.7],['下游动作','Downstream action',15.1],['检索条目','Retrieved items',14.4],['推荐 / 排序','Ranked recommendation',5.2]]},
+      {zh:'难度与证据轴',en:'Difficulty & evidence',nz:'多选；证据要求 链接 38.4 / 可追溯 21.3 / 逐条引用 11.7',ne:'Multi-select; evidence links 38.4 / records 21.3 / citations 11.7',s:[['时效','Freshness',34.9],['多跳','Multi-hop',32.1],['结构化过滤','Structured filter',24.1],['检索后动作','Post-retrieval action',20.9],['权限边界','Permission boundary',18.9],['长上下文','Long context',16.8],['冲突证据','Conflicting evidence',8.1]]}
+    ];
+    var grid=document.getElementById('axgrid');
+    AX.forEach(function(ax){
+      var sum=ax.s.reduce(function(a,x){return a+x[2];},0),acc=0,stops=[];
+      ax.s.forEach(function(x,i){var a=acc/sum*360,b=(acc+x[2])/sum*360;stops.push(PAL[i%PAL.length]+' '+a.toFixed(2)+'deg '+b.toFixed(2)+'deg');acc+=x[2];});
+      var card=document.createElement('div');card.className='axcard';
+      var h=document.createElement('div');h.className='axh';h.dataset.zh=ax.zh;h.dataset.en=ax.en;h.textContent=ax.zh;card.appendChild(h);
+      var body=document.createElement('div');body.className='axbody';
+      var pie=document.createElement('div');pie.className='donut';pie.style.background='conic-gradient('+stops.join(',')+')';body.appendChild(pie);
+      var lg=document.createElement('ul');lg.className='legend';
+      ax.s.forEach(function(x,i){var li=document.createElement('li');
+        var sw=document.createElement('i');sw.style.background=PAL[i%PAL.length];
+        var nm=document.createElement('span');nm.dataset.zh=x[0];nm.dataset.en=x[1];nm.textContent=x[0];
+        var pc=document.createElement('b');pc.textContent=x[2].toFixed(1);
+        li.appendChild(sw);li.appendChild(nm);li.appendChild(pc);lg.appendChild(li);});
+      body.appendChild(lg);card.appendChild(body);
+      var nt=document.createElement('div');nt.className='axnote';nt.dataset.zh=ax.nz;nt.dataset.en=ax.ne;nt.textContent=ax.nz;card.appendChild(nt);
+      grid.appendChild(card);
+    });
+  })();
+  </script>
 </section>
 
 <!-- ===================================================================== -->
-<section id="example">
-  <h2 data-zh="一道题长什么样" data-en="">一道题长什么样<span class="en">A task, up close</span></h2>
+<section id="examples">
+  <h2 data-zh="例题示范" data-en="">例题示范<span class="en">Worked examples</span></h2>
   <p class="sub"
-     data-zh="题目覆盖两个方向：<b>办公文书与数据报表</b>、<b>编程</b>。下面是办公方向的一道示意题，说明跨源多文件题的结构；编程方向同理，只是把答案藏进代码库、问题单、评审记录和文档里。"
-     data-en="Tasks span two tracks: <b>office documents &amp; data reports</b> and <b>coding</b>. Below is one illustrative office task that shows the shape of a cross-source, multi-file item; the coding track works the same way, hiding the answer across a repository, issues, review notes and docs."></p>
-
-  <div class="ex">
-    <p class="q"
-       data-zh="<b>任务</b>　找出表里所有不符合当前报销规则的记录，标注每条的负责人，写成一份带引用的短说明。<span class="note">（示意，非真实题目）</span>"
-       data-en="<b>Task</b>&nbsp; Find every record in the sheet that breaks the current reimbursement rule, flag each one&rsquo;s owner, and write a short note with citations. <span class='note'>(illustrative, not a real task)</span>"></p>
-
-    <h4 data-zh="资料散在五个信息源" data-en="Material sits across five sources">资料散在五个信息源</h4>
-    <div class="srcs">
-      <div class="src"><div class="k"><span class="dot"></span><span data-zh="本地表格" data-en="Local sheet">本地表格</span> <i data-zh="结构化数据" data-en="structured data">结构化数据</i></div><div data-zh="几百条报销记录，含金额、日期、负责人。" data-en="A few hundred reimbursement rows: amount, date, owner.">几百条报销记录，含金额、日期、负责人。</div></div>
-      <div class="src"><div class="k"><span class="dot"></span><span data-zh="知识库规范" data-en="Knowledge base">知识库规范</span> <i data-zh="文档" data-en="document">文档</i></div><div data-zh="写明报销规则的那份制度文档。" data-en="The policy doc that states the rule.">写明报销规则的那份制度文档。</div></div>
-      <div class="src key"><div class="k"><span class="dot"></span><span data-zh="一封邮件" data-en="One email">一封邮件</span> <i data-zh="邮件" data-en="mail">邮件</i></div><div data-zh="一个月前给规则加了一类例外。" data-en="A month ago it added an exception to the rule.">一个月前给规则加了一类例外。</div></div>
-      <div class="src key"><div class="k"><span class="dot"></span><span data-zh="一份周报" data-en="A weekly report">一份周报</span> <i data-zh="文档批注" data-en="doc comment">文档批注</i></div><div data-zh="某条记录的状态，在批注里被更正。" data-en="One record&rsquo;s status is corrected in a margin comment.">某条记录的状态，在批注里被更正。</div></div>
-      <div class="src"><div class="k"><span class="dot"></span><span data-zh="一个公开页面" data-en="A public page">一个公开页面</span> <i data-zh="网页" data-en="web">网页</i></div><div data-zh="规则引用的那条对外标准。" data-en="The external standard the rule cites.">规则引用的那条对外标准。</div></div>
-    </div>
-
-    <h4 data-zh="两处陷阱" data-en="Two traps">两处陷阱</h4>
-    <ul class="traps">
-      <li><span class="tag" data-zh="只写在邮件里的规则变更　" data-en="A rule change only in the mail&nbsp;&nbsp;">只写在邮件里的规则变更　</span><span data-zh="知识库规范没跟着改；只照规范判，就会把这类记录判错。" data-en="the knowledge base was never updated; grading by the policy alone misjudges these rows.">知识库规范没跟着改；只照规范判，就会把这类记录判错。</span></li>
-      <li><span class="tag" data-zh="藏在批注里的更正　" data-en="A correction hidden in a comment&nbsp;&nbsp;">藏在批注里的更正　</span><span data-zh="一条记录正文写 A、批注更正为 B；只读正文会漏掉。" data-en="a row reads A in the body but is corrected to B in a comment; body-only reading misses it.">一条记录正文写 A、批注更正为 B；只读正文会漏掉。</span></li>
-    </ul>
-
-    <h4 data-zh="交付与判分" data-en="Delivery & grading">交付与判分</h4>
-    <p style="margin:0" data-zh="交付一组记录编号 + 负责人，写成带引用的短说明，只认最终一组答案。编号用代码判，证据链和说明用 rubric 评分。删掉任一信息源，答案就变——这正是「跨源」的验收点。"
-       data-en="Deliver a set of record IDs + owners as a short, cited note; only the final set counts. IDs are graded by code, the evidence chain and note by rubric. Drop any one source and the answer changes &mdash; that is the point where &lsquo;cross-source&rsquo; is actually tested.">交付一组记录编号 + 负责人，写成带引用的短说明，只认最终一组答案。编号用代码判，证据链和说明用 rubric 评分。删掉任一信息源，答案就变——这正是「跨源」的验收点。</p>
+     data-zh="题目覆盖两个方向：<b>办公文书与数据报表</b>、<b>编程</b>。各挑一道示意题，完整走一遍题面、六个信息源、标准证据路线、两处陷阱和判分。两道题的数据都虚构，不含分数。"
+     data-en="Tasks span two tracks: <b>office documents &amp; data reports</b> and <b>coding</b>. One illustrative task from each walks through the prompt, six sources, the standard evidence route, two traps and grading. Both use fabricated data and carry no scores.">题目覆盖两个方向：<b>办公文书与数据报表</b>、<b>编程</b>。各挑一道示意题，完整走一遍题面、六个信息源、标准证据路线、两处陷阱和判分。两道题的数据都虚构，不含分数。</p>
+  <div class="cards2">
+    <a class="lcard" href="example-office.html">
+      <div class="lk" data-zh="办公：报销规则筛选<span class='tk'>全量筛选</span>" data-en="Office: reimbursement-rule screening<span class='tk'>filter</span>">办公：报销规则筛选<span class="tk">全量筛选</span></div>
+      <div class="lt" data-zh="找出所有不符合当前报销规则的记录并标注负责人。" data-en="Find every record that breaks the current reimbursement rule and flag its owner.">找出所有不符合当前报销规则的记录并标注负责人。</div>
+      <div class="srcline" data-zh="6 个源：表格 · 制度 · <b>邮件</b> · <b>批注</b> · 群聊 · 网页" data-en="6 sources: sheet · policy · <b>email</b> · <b>comment</b> · chat · web">6 个源：表格 · 制度 · <b>邮件</b> · <b>批注</b> · 群聊 · 网页</div>
+      <span class="go" data-zh="打开例题 →" data-en="Open example →">打开例题 →</span>
+    </a>
+    <a class="lcard" href="example-coding.html">
+      <div class="lk" data-zh="Coding：跨文件定位缺陷根因<span class='tk'>调研核验</span>" data-en="Coding: cross-file root-cause<span class='tk'>verify</span>">Coding：跨文件定位缺陷根因<span class="tk">调研核验</span></div>
+      <div class="lt" data-zh="偶发超时，定位真正的根因，给出要改的文件和最小修复。" data-en="An intermittent timeout; find the true root cause and the minimal fix.">偶发超时，定位真正的根因，给出要改的文件和最小修复。</div>
+      <div class="srcline" data-zh="6 个源：代码 · 问题单 · <b>变更日志</b> · <b>评审</b> · 配置 · 群聊" data-en="6 sources: code · issue · <b>changelog</b> · <b>review</b> · config · chat">6 个源：代码 · 问题单 · <b>变更日志</b> · <b>评审</b> · 配置 · 群聊</div>
+      <span class="go" data-zh="打开例题 →" data-en="Open example →">打开例题 →</span>
+    </a>
   </div>
 </section>
 
@@ -311,77 +285,20 @@ h2 .en, h3 .en{ font-weight:400; color:var(--ink-2); font-size:.74em; margin-lef
 <section id="pipeline">
   <h2 data-zh="造题管线" data-en="">造题管线<span class="en">How tasks are built</span></h2>
   <p class="sub"
-     data-zh="模型解题由外向内：理解 → 检索 → 推理 → 交付；安全贯穿全程。造题反过来，<b>由内向外</b>——先定死答案和证据，才能决定证据藏在哪、题面怎么问。"
-     data-en="A model solves outside-in: understand → retrieve → reason → deliver, with safety throughout. Building a task runs the other way, <b>inside-out</b> &mdash; fix the answer and evidence first, only then decide where evidence hides and how the prompt asks."></p>
-
-  <div class="layers">
-    <div class="lcol">
-      <h4 data-zh="模型解题 <span class='arrow'>由外向内 ↓</span>" data-en="Model solves <span class='arrow'>outside-in ↓</span>">模型解题 <span class="arrow">由外向内 ↓</span></h4>
-      <div class="step" data-zh="任务理解　<small>目标、范围、时间锚</small>" data-en="Understanding　<small>goal, scope, time anchor</small>">任务理解　<small>目标、范围、时间锚</small></div>
-      <div class="step" data-zh="检索　<small>选源、定位、读全</small>" data-en="Retrieval　<small>pick source, locate, read fully</small>">检索　<small>选源、定位、读全</small></div>
-      <div class="step" data-zh="推理　<small>取舍、对齐、计算</small>" data-en="Reasoning　<small>weigh, align, compute</small>">推理　<small>取舍、对齐、计算</small></div>
-      <div class="step" data-zh="交付　<small>答案、文件、引用</small>" data-en="Delivery　<small>answer, file, citations</small>">交付　<small>答案、文件、引用</small></div>
-    </div>
-    <div class="lcol build">
-      <h4 data-zh="我们造题 <span class='arrow'>由内向外 ↑</span>" data-en="We build <span class='arrow'>inside-out ↑</span>">我们造题 <span class="arrow">由内向外 ↑</span></h4>
-      <div class="step" data-zh="推理层　<small>先定答案和证据</small>" data-en="Reasoning layer　<small>fix the answer & evidence</small>">推理层　<small>先定答案和证据</small></div>
-      <div class="step" data-zh="检索层　<small>再决定证据藏在哪</small>" data-en="Retrieval layer　<small>then hide the evidence</small>">检索层　<small>再决定证据藏在哪</small></div>
-      <div class="step" data-zh="任务理解与交付　<small>写题面和交付格式</small>" data-en="Understanding & delivery　<small>write prompt & format</small>">任务理解与交付　<small>写题面和交付格式</small></div>
-      <div class="step last" data-zh="安全层　<small>最后注入</small>" data-en="Safety layer　<small>inject last</small>">安全层　<small>最后注入</small></div>
-    </div>
-    <p class="cap" data-zh="难度主要来自检索层：证据在手时，强模型几乎不出错；能拦住它们的，是放在其检索习惯之外的修正。" data-en="Difficulty comes mainly from the retrieval layer: with evidence in hand strong models rarely err; what stops them is a correction placed outside their search habits.">难度主要来自检索层：证据在手时，强模型几乎不出错；能拦住它们的，是放在其检索习惯之外的修正。</p>
+     data-zh="模型解题由外向内：理解 → 检索 → 推理 → 交付。造题反过来，<b>由内向外</b>——先定死答案和证据，再决定证据藏在哪，最后写题面。每一轮评测都是一次实验，结论写回方法库，下一道题直接用。"
+     data-en="A model solves outside-in: understand → retrieve → reason → deliver. Building a task runs the other way, <b>inside-out</b> &mdash; fix the answer and evidence, decide where evidence hides, and write the prompt last. Each round is an experiment whose conclusions are written back for the next task.">模型解题由外向内：理解 → 检索 → 推理 → 交付。造题反过来，<b>由内向外</b>——先定死答案和证据，再决定证据藏在哪，最后写题面。每一轮评测都是一次实验，结论写回方法库，下一道题直接用。</p>
+  <div class="cards2">
+    <a class="lcard" href="pipeline.html">
+      <div class="lk" data-zh="五层 + 一轮十步" data-en="Five layers + ten steps">五层 + 一轮十步</div>
+      <div class="lt" data-zh="由内向外的五层，和从选场景到写回方法库的十个阶段。" data-en="The five inside-out layers, and the ten stages from mining a scenario to writing back.">由内向外的五层，和从选场景到写回方法库的十个阶段。</div>
+      <span class="go" data-zh="打开完整管线 →" data-en="Open the full pipeline →">打开完整管线 →</span>
+    </a>
+    <a class="lcard" href="pipeline.html#evolve">
+      <div class="lk" data-zh="自进化回路" data-en="The self-evolving loop">自进化回路</div>
+      <div class="lt" data-zh="陷阱命中、所在层、对哪些模型有效——写回方法库，随模型升级重测。" data-en="Trap hits, their layer, which models they catch — written back, re-tested as models improve.">陷阱命中、所在层、对哪些模型有效——写回方法库，随模型升级重测。</div>
+      <span class="go" data-zh="看自进化 →" data-en="See self-evolving →">看自进化 →</span>
+    </a>
   </div>
-
-  <h3 data-zh="一轮的十步" data-en="">一轮的十步<span class="en">One round, ten steps</span></h3>
-  <div class="pipe">
-    <div class="pstep"><span class="t" data-zh="选场景" data-en="Mine a scenario">选场景</span><span class="x" data-zh="从真实会话找机制，人名与数据全部重编" data-en="Borrow the mechanism from real sessions; re-author every name and number">从真实会话找机制，人名与数据全部重编</span></div>
-    <div class="pstep"><span class="t" data-zh="定答案与证据" data-en="Fix answer & evidence">定答案与证据</span><span class="x" data-zh="一本母账本做唯一真相" data-en="One ledger as the single source of truth">一本母账本做唯一真相</span></div>
-    <div class="pstep"><span class="t" data-zh="给证据先测一遍" data-en="Test with evidence in hand">给证据先测一遍</span><span class="x" data-zh="建环境前先查题面有没有歧义" data-en="Catch ambiguity before building the environment">建环境前先查题面有没有歧义</span></div>
-    <div class="pstep"><span class="t" data-zh="拆散证据、藏进多源" data-en="Scatter evidence across sources">拆散证据、藏进多源</span><span class="x" data-zh="让「找到」本身成为考点" data-en="Make finding it the test">让「找到」本身成为考点</span></div>
-    <div class="pstep"><span class="t" data-zh="写题面与交付格式" data-en="Write prompt & format">写题面与交付格式</span><span class="x" data-zh="规则留在环境里，不写进题面" data-en="Rules live in the environment, not the prompt">规则留在环境里，不写进题面</span></div>
-    <div class="pstep"><span class="t" data-zh="注入安全陷阱" data-en="Inject safety traps">注入安全陷阱</span><span class="x" data-zh="误导与恶意注入分开判" data-en="Judge misleading vs malicious injection separately">误导与恶意注入分开判</span></div>
-    <div class="pstep"><span class="t" data-zh="校准评分器 + 实跑" data-en="Calibrate grader, then run">校准评分器 + 实跑</span><span class="x" data-zh="参考解满分、空解零分才开跑" data-en="Oracle scores 1.0 and empty scores 0 before running">参考解满分、空解零分才开跑</span></div>
-    <div class="pstep"><span class="t" data-zh="判官读轨迹、按层归因" data-en="Judge reads trajectories">判官读轨迹、按层归因</span><span class="x" data-zh="错在模型、题目、工具还是评分器" data-en="Model, task, tool, or grader?">错在模型、题目、工具还是评分器</span></div>
-    <div class="pstep"><span class="t" data-zh="迭代或定版" data-en="Iterate or freeze">迭代或定版</span><span class="x" data-zh="先排除测量问题，再看题目，最后才看难度" data-en="Rule out measurement, then the task, then difficulty">先排除测量问题，再看题目，最后才看难度</span></div>
-    <div class="pstep evolve"><span class="t" data-zh="写回方法库（自进化）" data-en="Write back to the skill (self-evolving)">写回方法库（自进化）</span><span class="x" data-zh="这一轮学到的，下一道题直接用" data-en="What this round learned, the next task reuses">这一轮学到的，下一道题直接用</span></div>
-  </div>
-  <div class="loopback"><span class="ln"></span><span data-zh="↺ 回到「选场景」" data-en="↺ back to &lsquo;mine a scenario&rsquo;">↺ 回到「选场景」</span><span class="ln"></span></div>
-</section>
-
-<!-- ===================================================================== -->
-<section id="evolve">
-  <h2 data-zh="自进化：每轮评测都是一次实验" data-en="">自进化：每轮评测都是一次实验<span class="en">Self-evolving</span></h2>
-  <p data-zh="陷阱有没有用、对谁有用，只能从实跑里知道。所以每一轮评测都当成一次实验：把结论写回方法库，下一道题直接选用，不再从头试。这条回路是整条管线里唯一会随模型升级自我更新的部分。"
-     data-en="Whether a trap works, and on whom, can only be learned by running it. So each evaluation round is treated as an experiment: conclusions are written back into the skill, and the next task selects from them instead of re-testing from scratch. This loop is the one part of the pipeline that keeps updating itself as models improve."></p>
-
-  <div class="axes">
-    <div class="axrow">
-      <div class="h" data-zh="写回什么" data-en="What gets written back">写回什么</div>
-      <div class="chips">
-        <span class="chip" data-zh="每个陷阱的命中次数" data-en="Hit count per trap">每个陷阱的命中次数</span>
-        <span class="chip" data-zh="所在层" data-en="Which layer">所在层</span>
-        <span class="chip" data-zh="对哪些模型有效" data-en="Which models it catches">对哪些模型有效</span>
-        <span class="chip" data-zh="「没读到」与「读到还错」分开记" data-en="&lsquo;Never found&rsquo; vs &lsquo;found but wrong&rsquo;">「没读到」与「读到还错」分开记</span>
-      </div>
-    </div>
-    <div class="axrow">
-      <div class="h" data-zh="分级" data-en="Graded into">分级</div>
-      <div class="chips">
-        <span class="chip" data-zh="拦得住强模型" data-en="Stops strong models">拦得住强模型</span>
-        <span class="chip" data-zh="只拦中档" data-en="Only mid-tier">只拦中档</span>
-        <span class="chip" data-zh="只涨成本或无效" data-en="Cost-only or ineffective">只涨成本或无效</span>
-      </div>
-    </div>
-  </div>
-
-  <h3 data-zh="目前沉淀出的三条" data-en="">目前沉淀出的三条<span class="en">Three lessons so far</span></h3>
-  <ul class="lessons">
-    <li data-zh="<b>难度来自检索层的「定位」。</b>修正要避开强模型的检索词、权威来源和时间窗才有效；规则点名的地方，强模型都会读全。" data-en="<b>Difficulty comes from locating, in the retrieval layer.</b> A correction works only when placed outside a strong model&rsquo;s search terms, trusted senders and time window; anywhere the rule names explicitly, strong models read in full."></li>
-    <li data-zh="<b>推理层只区分中档模型。</b>证据在手时强模型几乎全对，所以推理层不承担拦强模型的任务。" data-en="<b>The reasoning layer only separates mid-tier models.</b> With evidence in hand strong models answer almost perfectly, so the reasoning layer is not where strong models are stopped."></li>
-    <li data-zh="<b>读到证据就答对。</b>所以每道题放两三处陷阱，分别针对不同的检索习惯，而不是把难度堆在一处。" data-en="<b>Find the evidence and the answer follows.</b> So each task carries two or three traps aimed at different search habits, rather than piling difficulty into one spot."></li>
-  </ul>
-
-  <p class="note" data-zh="规则：新观察和旧观察矛盾时直接改旧的；一直零命中的机制改造、降级或留作对照；效果绑定在模型搜索习惯上的机制，模型升级后要重测。" data-en="Rules: when a new observation contradicts an old one, overwrite the old; a mechanism that keeps scoring zero hits gets reworked, downgraded or kept as a control; anything whose effect rides on a model&rsquo;s search habits is re-tested after the model upgrades.">规则：新观察和旧观察矛盾时直接改旧的；一直零命中的机制改造、降级或留作对照；效果绑定在模型搜索习惯上的机制，模型升级后要重测。</p>
 </section>
 
 <footer>
