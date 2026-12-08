@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>李金峰 Jinfeng Li</title>
-<meta name="description" content="李金峰（joffli）：北京大学深圳研究生院在读硕士，在腾讯混元基础模型部门做大模型评测。">
+<meta name="description" content="李金峰（joffli）：北京大学深圳研究生院信息与工程学院在读硕士，在腾讯混元基础模型部门做大模型评测。">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -19,15 +19,14 @@
 
 <header class="intro">
   <div class="text">
-    <h1 data-zh="李金峰" data-en="Jinfeng Li">李金峰</h1>
-    <p data-zh="我是<b>北京大学深圳研究生院</b>二年级在读研究生，2025 年本科毕业于<b>电子科技大学</b>。"
-       data-en="I am a second-year master's student at <b>Peking University Shenzhen Graduate School</b>. I received my B.S. from <b>UESTC</b> in 2025."></p>
-    <p data-zh="目前在<b>腾讯混元基础模型部门</b>做大模型评测：把真实工作流做成能自动判分的题，再把这些题批量跑起来、看懂跑出来的分。我也对<b>奖励模型</b>和 <b>agent</b> 方向有浓厚兴趣。"
-       data-en="I am currently working on large-model evaluation in the <b>Hunyuan foundation model department at Tencent</b>: turning real workflows into tasks a machine can grade, running them at scale, and making sense of the scores. I am also keen on <b>reward models</b> and <b>agents</b>."></p>
+    <h1 data-zh="李金峰 <span>joffli</span>" data-en="Jinfeng Li <span>joffli</span>">李金峰 <span>joffli</span></h1>
+    <p data-zh="我是<b>北京大学深圳研究生院信息与工程学院</b>二年级在读研究生，2025 年本科毕业于<b>电子科技大学信息与软件工程学院</b>。"
+       data-en="I am a second-year master's student at the <b>School of Information Engineering, Peking University Shenzhen Graduate School</b>. I received my B.S. from the <b>School of Information and Software Engineering, UESTC</b> in 2025."></p>
+    <p data-zh="目前在<b>腾讯混元基础模型部门</b>做大模型评测，负责一些基础设施的搭建、垂类领域评测集的构建以及质检相关工作。我也对<b>奖励模型</b>和 <b>agent</b> 方向有浓厚兴趣。"
+       data-en="I am currently working on large-model evaluation in the <b>Hunyuan foundation model department at Tencent</b>, where I build parts of the infrastructure, put together evaluation sets for specific domains, and quality-check them. I am also keen on <b>reward models</b> and <b>agents</b>."></p>
     <p class="links">
       <a href="mailto:759435690@qq.com" data-zh="邮箱" data-en="Email">邮箱</a>
       <span class="sep">/</span><a href="https://github.com/aspirantioner">GitHub</a>
-      <span class="sep">/</span><span class="handle">joffli</span>
     </p>
   </div>
   <!-- Photo goes here. Put a square-ish file at assets/photo.jpg and replace this comment with:
@@ -39,12 +38,12 @@
   <p data-zh="我现在的工作是大模型评测。下面写的是方法和踩过的坑，不涉及公司内部的项目、题目和分数。"
      data-en="My current work is large-model evaluation. What follows is method and the lessons behind it; no internal projects, tasks or numbers."></p>
   <ul>
-    <li data-zh="<b>题目设计。</b>一道题是一段真实工作：材料散在代码仓库、文档、邮件和聊天记录里，答案要交叉核对几份材料才定得下来。判分用逐项标准答案和隐藏用例，分数拆到每个检查点。上线前过两道闸：参考解要拿满分，空答要得 0——空答能拿分，说明题里有送分项。"
-        data-en="<b>Task design.</b> A task is a slice of real work: the material sits across a repo, documents, mail and chat, and the answer only settles once several sources agree. Grading uses a per-item gold answer and hidden cases, so the score breaks down to checkpoints. Two gates before a task ships: the reference solution must score full marks and an empty answer must score zero — if an empty answer earns points, the grader is giving them away."></li>
-    <li data-zh="<b>评测流水线。</b>一轮评测是几十个模型 × 几十道题 × 重复多次，上百个沙盒同时在跑。平台失败和模型失败分开记：限流、预算耗尽、供应商不可用不算模型答错，挂起等恢复后自动补跑。分数和题目版本绑定，题目一改，旧分数自动不计入。"
-        data-en="<b>Eval pipeline.</b> One round is dozens of models × dozens of tasks × several repeats, with hundreds of sandboxes live at once. Platform failures and model failures are counted separately: rate limits, an exhausted budget or an unavailable provider are not a wrong answer, so those slots are held and refilled once the platform recovers. Every score is bound to the exact version of the task, so changing a task retires the old scores."></li>
-    <li data-zh="<b>结果分析。</b>先看分项再看总分：所有模型都拿不到的那一项，通常是判分有问题，不是题太难；一项突然全员接近满分，多半是材料里把答案写出来了。改题前后拿同一批模型对比，用重复跑的波动当尺子，判断变化是真的还是噪声。"
-        data-en="<b>Reading results.</b> Per-item scores come before the total: an item nobody can earn is usually a broken grader rather than a hard task, and an item everybody suddenly aces usually means the answer leaked into the material. Compare the same models before and after a change, using the spread across repeats as the yardstick for whether a shift is real or noise."></li>
+    <li data-zh="<b>垂类评测集构建。</b>一道题是一段真实工作：材料散在代码仓库、文档、邮件和聊天记录里，答案要交叉核对几份材料才定得下来。判分用逐项标准答案和隐藏用例，分数拆到每个检查点。上线前过两道闸：参考解要拿满分，空答要得 0——空答能拿分，说明题里有送分项。"
+        data-en="<b>Building domain evaluation sets.</b> A task is a slice of real work: the material sits across a repo, documents, mail and chat, and the answer only settles once several sources agree. Grading uses a per-item gold answer and hidden cases, so the score breaks down to checkpoints. Two gates before a task ships: the reference solution must score full marks and an empty answer must score zero — if an empty answer earns points, the grader is giving them away."></li>
+    <li data-zh="<b>基础设施。</b>一轮评测是几十个模型 × 几十道题 × 重复多次，上百个沙盒同时在跑。平台失败和模型失败分开记：限流、预算耗尽、供应商不可用不算模型答错，挂起等恢复后自动补跑。分数和题目版本绑定，题目一改，旧分数自动不计入。"
+        data-en="<b>Infrastructure.</b> One round is dozens of models × dozens of tasks × several repeats, with hundreds of sandboxes live at once. Platform failures and model failures are counted separately: rate limits, an exhausted budget or an unavailable provider are not a wrong answer, so those slots are held and refilled once the platform recovers. Every score is bound to the exact version of the task, so changing a task retires the old scores."></li>
+    <li data-zh="<b>质检。</b>先看分项再看总分：所有模型都拿不到的那一项，通常是判分有问题，不是题太难；一项突然全员接近满分，多半是材料里把答案写出来了。改题前后拿同一批模型对比，用重复跑的波动当尺子，判断变化是真的还是噪声。"
+        data-en="<b>Quality checks.</b> Per-item scores come before the total: an item nobody can earn is usually a broken grader rather than a hard task, and an item everybody suddenly aces usually means the answer leaked into the material. Compare the same models before and after a change, using the spread across repeats as the yardstick for whether a shift is real or noise."></li>
   </ul>
 </section>
 
@@ -79,11 +78,11 @@
 <section>
   <h2 data-zh="教育" data-en="Education">教育</h2>
   <div class="entry">
-    <div class="where" data-zh="北京大学深圳研究生院" data-en="Peking University Shenzhen Graduate School">北京大学深圳研究生院</div>
+    <div class="where" data-zh="北京大学深圳研究生院 · 信息与工程学院" data-en="Peking University Shenzhen Graduate School · School of Information Engineering">北京大学深圳研究生院 · 信息与工程学院</div>
     <div class="meta" data-zh="硕士在读，二年级" data-en="M.S., second year">硕士在读，二年级</div>
   </div>
   <div class="entry">
-    <div class="where" data-zh="电子科技大学" data-en="University of Electronic Science and Technology of China">电子科技大学</div>
+    <div class="where" data-zh="电子科技大学 · 信息与软件工程学院" data-en="UESTC · School of Information and Software Engineering">电子科技大学 · 信息与软件工程学院</div>
     <div class="meta" data-zh="本科，2025 年毕业" data-en="B.S., graduated in 2025">本科，2025 年毕业</div>
   </div>
 </section>
