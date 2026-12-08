@@ -4,10 +4,11 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
 
+// The two texts may contain <b> for key terms, so they are written as markup, not plain text.
 function applyLang(lang) {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   for (const el of document.querySelectorAll('[data-zh]')) {
-    el.textContent = lang === 'zh' ? el.dataset.zh : el.dataset.en;
+    el.innerHTML = lang === 'zh' ? el.dataset.zh : el.dataset.en;
   }
   document.getElementById('lang').textContent = lang === 'zh' ? 'EN' : '中文';
   store.set('lang', lang);
