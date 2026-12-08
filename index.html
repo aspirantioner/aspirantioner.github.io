@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李金峰 · aspirantioner</title>
+<meta name="description" content="大模型评测：Benchmark 题目设计与评测流水线。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <span class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/>
+      <rect x="14" y="3" width="7" height="7" rx="2"/><path d="M14.5 17.5l2 2 4-4"/>
+    </svg>
+    aspirantioner
+  </span>
+  <nav>
+    <a href="#work" data-zh="在做什么" data-en="What I work on">在做什么</a>
+    <a href="#repos" data-zh="开源仓库" data-en="Repositories">开源仓库</a>
+    <a href="#contact" data-zh="联系" data-en="Contact">联系</a>
+  </nav>
+  <span class="tools">
+    <button id="lang" type="button">EN</button>
+    <button id="theme" type="button">Dark</button>
+  </span>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="handle">aspirantioner</div>
+  <h1 data-zh="李金峰" data-en="Jinfeng Li">李金峰</h1>
+  <p class="lede"
+     data-zh="在腾讯做大模型评测。主要做两件事：把真实工作流做成能自动判分的题，再把这些题批量跑起来、看懂跑出来的分。"
+     data-en="I work on evaluating large language models at Tencent. Two things mostly: turning real workflows into tasks a machine can grade, and running those tasks at scale — then making sense of the scores.">
+  </p>
+  <div class="facts">
+    <span class="fact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span data-zh="腾讯 · 深圳" data-en="Tencent · Shenzhen">腾讯 · 深圳</span>
+    </span>
+    <a class="fact link" href="https://github.com/aspirantioner">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.06 7.57 10.53.55.1.76-.24.76-.53v-1.9c-3.08.67-3.73-1.3-3.73-1.3-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.67.08-.67 1.11.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.5-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 015.56 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .3.2.64.77.53 4.39-1.47 7.56-5.63 7.56-10.53C23.1 5.33 18.27.5 12 .5z"/>
+      </svg>
+      github.com/aspirantioner
+    </a>
+  </div>
+</section>
+
+<section id="work">
+  <h2 data-zh="在做什么" data-en="What I work on">在做什么</h2>
+  <p class="sec-note"
+     data-zh="下面写的是方法和踩过的坑，不涉及公司内部的项目、题目和分数。"
+     data-en="Methods and the lessons behind them. No internal projects, tasks or numbers.">
+  </p>
+  <div class="cards">
+
+    <article class="card c1">
+      <span class="tag" data-zh="题目设计" data-en="Task design">题目设计</span>
+      <h3 data-zh="把工作流做成能判分的题" data-en="Turning a workflow into a gradable task">把工作流做成能判分的题</h3>
+      <ul>
+        <li data-zh="一道题是一段真实工作：材料散在代码仓库、文档、邮件和聊天记录里，答案要交叉核对几份材料才定得下来。"
+            data-en="A task is a slice of real work: the material sits across a repo, documents, mail and chat, and the answer only settles once several sources agree."></li>
+        <li data-zh="判分不靠人读。每道题有逐项标准答案和隐藏用例，分数拆到每个检查点，而不是给一个总体印象分。"
+            data-en="Grading does not rely on a human reading the answer. Each task has a per-item gold answer and hidden cases, so the score breaks down to checkpoints instead of an overall impression."></li>
+        <li data-zh="上线前过两道闸：参考解要拿满分，空答要得 0。空答能拿分，说明题里有送分项，先修判分再上线。"
+            data-en="Two gates before a task ships: the reference solution must score full marks, an empty answer must score zero. If an empty answer earns points, the grader is giving them away and gets fixed first."></li>
+        <li data-zh="题面只说要做什么。解法步骤、证据在哪份材料里、哪些材料是诱饵，都不写进题面。"
+            data-en="The prompt says what to deliver, nothing more. The steps, where the evidence lives and which documents are decoys stay out of it."></li>
+      </ul>
+    </article>
+
+    <article class="card c2">
+      <span class="tag" data-zh="评测流水线" data-en="Eval pipeline">评测流水线</span>
+      <h3 data-zh="把几千次评测稳定跑完" data-en="Running thousands of evaluations without babysitting">把几千次评测稳定跑完</h3>
+      <ul>
+        <li data-zh="一轮评测是几十个模型 × 几十道题 × 重复多次，上百个沙盒同时在跑，需要排队、限并发、断点续跑。"
+            data-en="One round is dozens of models × dozens of tasks × several repeats, with hundreds of sandboxes live at once: queueing, concurrency caps and resume all have to work."></li>
+        <li data-zh="平台失败和模型失败分开记。限流、预算耗尽、供应商不可用不算模型答错，挂起等恢复后自动补跑。"
+            data-en="Platform failures and model failures are counted separately. Rate limits, an exhausted budget or an unavailable provider are not a wrong answer: those slots are held and refilled once the platform recovers."></li>
+        <li data-zh="分数和题目版本绑定。题目内容一改，旧分数自动不计入，避免把两个版本的分数混在一起比。"
+            data-en="Every score is bound to the exact version of the task. Change the task and the old scores stop counting, so two versions never end up in the same comparison."></li>
+        <li data-zh="跑批会把磁盘占满。每次运行都复制一份题目快照，去重和清理是流水线的一部分，不是事后救火。"
+            data-en="Batches fill the disk. Each run copies its own snapshot of the task, so de-duplication and cleanup belong in the pipeline rather than in an emergency at 100% full."></li>
+      </ul>
+    </article>
+
+    <article class="card c3">
+      <span class="tag" data-zh="结果分析" data-en="Reading results">结果分析</span>
+      <h3 data-zh="分数变了，先问是不是题变了" data-en="When a score moves, ask what moved">分数变了，先问是不是题变了</h3>
+      <ul>
+        <li data-zh="先看分项再看总分。所有模型都拿不到的那一项，通常是判分有问题，不是题太难。"
+            data-en="Read the per-item scores before the total. An item nobody can earn is usually a broken grader, not a hard task."></li>
+        <li data-zh="一项突然全员接近满分，多半是材料里把答案写出来了，或者判分条件被改松了。"
+            data-en="An item everybody suddenly aces usually means the answer leaked into the material, or the check got looser."></li>
+        <li data-zh="改题前后拿同一批模型对比，用重复跑的波动当尺子，判断变化是真的还是噪声。"
+            data-en="Compare the same models before and after a change, and use the spread across repeats as the yardstick for whether a shift is real or noise."></li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<section id="repos">
+  <h2 data-zh="开源仓库" data-en="Repositories">开源仓库</h2>
+  <p class="sec-note"
+     data-zh="GitHub 上公开的几个，大多是早些年写的系统和音视频方向的练习。"
+     data-en="A few public ones, mostly earlier systems and audio/video work.">
+  </p>
+  <div class="repos">
+    <a class="repo" href="https://github.com/aspirantioner/MemPool">
+      <div class="name">MemPool</div>
+      <div class="desc" data-zh="定长分配的用户态内存池，用自旋锁做多线程安全。" data-en="A fixed-size user-space memory pool, kept thread-safe with spinlocks."></div>
+      <div class="meta"><span><i></i>C++</span><span class="tnum">2 stars</span></div>
+    </a>
+    <a class="repo" href="https://github.com/aspirantioner/NET">
+      <div class="name">NET</div>
+      <div class="desc" data-zh="用 Linux C 写的 socket 框架。" data-en="A socket framework written in Linux C."></div>
+      <div class="meta"><span><i></i>C</span><span class="tnum">1 star</span></div>
+    </a>
+    <a class="repo" href="https://github.com/aspirantioner/BubbleSketch">
+      <div class="name">BubbleSketch</div>
+      <div class="desc" data-zh="数据流里找 Top-k 的 sketch 结构，ACM CIKM 2024。" data-en="A sketch for finding top-k items in data streams, ACM CIKM 2024."></div>
+      <div class="meta"><span><i></i>Sketch</span></div>
+    </a>
+    <a class="repo" href="https://github.com/aspirantioner/H264-Encoder">
+      <div class="name">H264-Encoder</div>
+      <div class="desc" data-zh="一个很小的 H.264 编码器。" data-en="A tiny H.264 encoder."></div>
+      <div class="meta"><span><i></i>C</span></div>
+    </a>
+    <a class="repo" href="https://github.com/aspirantioner?tab=repositories">
+      <div class="name" data-zh="全部 22 个仓库 →" data-en="All 22 repositories →">全部 22 个仓库 →</div>
+      <div class="desc" data-zh="在 GitHub 上看完整列表。" data-en="See the full list on GitHub."></div>
+      <div class="meta"></div>
+    </a>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 data-zh="联系" data-en="Contact">联系</h2>
+  <div class="contact">
+    <a class="fact link" href="https://github.com/aspirantioner">GitHub</a>
+  </div>
+  <p class="todo" style="margin-top:14px"
+     data-zh="这里还缺邮箱等联系方式：这些我不知道，也不会编。在 index.html 的 contact 一节按 GitHub 那行的写法加一行就行。"
+     data-en="Contact details other than GitHub are missing: I do not know them and will not invent them. Add a line in the contact section of index.html, following the GitHub one.">
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <span data-zh="本站托管在 GitHub Pages，源码和这段文字都在 aspirantioner/aspirantioner.github.io。"
+        data-en="Hosted on GitHub Pages; the source of this page lives in aspirantioner/aspirantioner.github.io.">
+  </span>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
