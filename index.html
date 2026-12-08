@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>李金峰 · aspirantioner</title>
-<meta name="description" content="大模型评测：Benchmark 题目设计与评测流水线。">
+<title>李金峰 joffli · aspirantioner</title>
+<meta name="description" content="李金峰（joffli）：北京大学深圳研究生院在读，在腾讯混元基础模型部门做大模型评测。">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -18,7 +18,8 @@
     aspirantioner
   </span>
   <nav>
-    <a href="#work" data-zh="在做什么" data-en="What I work on">在做什么</a>
+    <a href="#now" data-zh="当前工作" data-en="Current work">当前工作</a>
+    <a href="#before" data-zh="之前工作" data-en="Earlier work">之前工作</a>
     <a href="#repos" data-zh="开源仓库" data-en="Repositories">开源仓库</a>
   </nav>
   <span class="tools">
@@ -31,17 +32,18 @@
 
 <section class="hero">
   <div class="handle">aspirantioner</div>
-  <h1 data-zh="你好，我是李金峰 👋" data-en="Hi, I'm Jinfeng Li 👋">你好，我是李金峰 👋</h1>
+  <h1 data-zh="你好，我叫李金峰（joffli）👋" data-en="Hi, I'm Jinfeng Li (joffli) 👋">你好，我叫李金峰（joffli）👋</h1>
   <p class="lede"
-     data-zh="本科毕业于电子科技大学，现在北京大学深圳研究生院读研二。方向是大模型评测：把真实工作流做成能自动判分的题，再把这些题批量跑起来、看懂跑出来的分。"
-     data-en="I received my B.S. from UESTC and am currently a second-year master's student at Peking University Shenzhen Graduate School. I work on evaluating large language models: turning real workflows into tasks a machine can grade, running them at scale, and making sense of the scores.">
+     data-zh="我于 2025 年本科毕业于电子科技大学，目前是北京大学深圳研究生院二年级在读研究生。"
+     data-en="I received my B.S. from UESTC in 2025 and am currently a second-year master's student at Peking University Shenzhen Graduate School.">
   </p>
-  <ul class="bio">
-    <li data-zh="现在在腾讯做大模型评测，负责 Benchmark 题目设计和支撑批量评测的流水线。"
-        data-en="Currently at Tencent, working on LLM evaluation: benchmark task design and the pipeline that runs it at scale."></li>
-    <li data-zh="更早做系统和音视频方向：用户态内存池、socket 框架、H.264 编码器，以及数据流 Top-k 的 sketch 结构。"
-        data-en="Earlier work was in systems and audio/video: a user-space memory pool, a socket framework, a tiny H.264 encoder, and a sketch for top-k items in data streams."></li>
-  </ul>
+  <p class="lede"
+     data-zh="现在在腾讯混元基础模型部门做大模型评测相关的工作，同时对奖励模型和 agent 方向有浓厚兴趣。"
+     data-en="I now work on large-model evaluation in the Hunyuan foundation model department at Tencent, and I am keen on reward models and agents.">
+  </p>
+  <p class="reach">
+    <span data-zh="随时联系我：" data-en="Reach me any time at ">随时联系我：</span><a href="mailto:759435690@qq.com">759435690@qq.com</a>
+  </p>
   <div class="facts">
     <a class="fact link" href="https://github.com/aspirantioner">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -56,14 +58,10 @@
       <span data-zh="深圳" data-en="Shenzhen">深圳</span>
     </span>
   </div>
-  <p class="todo" style="margin-top:16px"
-     data-zh="还缺邮箱：我不知道，也不会编。在 index.html 的 hero 一节照 GitHub 那行加一个 mailto 链接，这段提示一起删掉。"
-     data-en="Email is missing: I do not know it and will not invent one. Add a mailto link in the hero section of index.html next to the GitHub one, and delete this note.">
-  </p>
 </section>
 
-<section id="work">
-  <h2 data-zh="在做什么" data-en="What I work on">在做什么</h2>
+<section id="now">
+  <h2 data-zh="当前工作 · 腾讯大模型评测" data-en="Current work · LLM evaluation at Tencent">当前工作 · 腾讯大模型评测</h2>
   <p class="sec-note"
      data-zh="下面写的是方法和踩过的坑，不涉及公司内部的项目、题目和分数。"
      data-en="Methods and the lessons behind them. No internal projects, tasks or numbers.">
@@ -110,6 +108,31 @@
             data-en="An item everybody suddenly aces usually means the answer leaked into the material, or the check got looser."></li>
         <li data-zh="改题前后拿同一批模型对比，用重复跑的波动当尺子，判断变化是真的还是噪声。"
             data-en="Compare the same models before and after a change, and use the spread across repeats as the yardstick for whether a shift is real or noise."></li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<section id="before">
+  <h2 data-zh="之前工作" data-en="Earlier work">之前工作</h2>
+  <div class="cards">
+
+    <article class="card c3">
+      <span class="tag" data-zh="音视频" data-en="Audio & video">音视频</span>
+      <h3 data-zh="剪映 · 音视频部门" data-en="CapCut · audio and video">剪映 · 音视频部门</h3>
+      <ul>
+        <li data-zh="做编解码，以及视频和图像的剪辑处理。"
+            data-en="Codecs, plus video and image editing."></li>
+      </ul>
+    </article>
+
+    <article class="card c2">
+      <span class="tag" data-zh="网络测量" data-en="Network measurement">网络测量</span>
+      <h3 data-zh="数据流上的测量" data-en="Measuring data streams">数据流上的测量</h3>
+      <ul>
+        <li data-zh="在数据流上找 Top-k：省内存、够快的 sketch 结构，代码在下面的 BubbleSketch。"
+            data-en="Finding top-k items in data streams with sketches that stay small and fast; the code is in BubbleSketch below."></li>
       </ul>
     </article>
 
