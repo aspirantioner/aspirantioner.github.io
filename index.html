@@ -42,6 +42,12 @@
   <ul>
     <li data-zh="<b>cctask-qa-platform</b>：适用于 harbor task 评测题目的质检与运行平台，涵盖题目格式检验、静态质检、运行、检验、轨迹分析的完整评测流程。"
         data-en="<b>cctask-qa-platform</b>: a review-and-run platform for harbor task evaluation items, covering the whole flow &mdash; format checks, static review, running, verification and trajectory analysis."></li>
+    <li class="shot">
+      <img src="assets/cctask-qa-platform.png" alt="cctask-qa-platform">
+      <span class="caption"
+            data-zh="一道题走完五步：格式校验、测试执行、质检 Agent 评估、难度评级、人工质检。图中是测试执行这一步，正在跑参考解和 nop 基线。"
+            data-en="A task goes through five steps: format checks, test run, agent review, difficulty rating and human review. The shot is the test run, working through the reference solution and the empty-answer baseline."></span>
+    </li>
     <li data-zh="<b>bench-qc</b>：轻量的质检工具，每道题输出一张质检卡，列出题面、答案、评分器等方面的问题和证据。这里的「静态」指不让被测模型做题：质检模型只读题，题目自带的评分器只给参考解和几种构造出来的答案打分。"
         data-en="<b>bench-qc</b>: a light review tool that prints one card per task, listing problems and the evidence for them in the prompt, the answer and the grader. &ldquo;Static&rdquo; means the model under test never solves the task: the reviewing model only reads it, and the task&rsquo;s own grader scores the reference solution plus a few constructed answers."></li>
   </ul>
