@@ -71,6 +71,8 @@ h2 {
   font-size: 22px; font-weight: 400; letter-spacing: .01em;
   border-bottom: 1px solid var(--rule);
 }
+h3 { margin: 1.1em 0 .45em; font-size: 17px; font-weight: 700; }
+section > h3:first-of-type { margin-top: .6em; }
 .entry { margin-bottom: 1.1em; }
 .ptitle { font-size: 18px; font-weight: 700; }
 .where { font-size: 17px; font-weight: 700; }
