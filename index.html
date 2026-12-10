@@ -35,32 +35,32 @@
 
 <section>
   <h2 data-zh="研究与工作" data-en="Research &amp; work">研究与工作</h2>
-  <p data-zh="下面是这两块里具体在做的东西。"
-     data-en="What the two parts come down to."></p>
+  <p data-zh="可信的评测依赖两件事：一套可复现的运行与质检流程，以及贴近真实场景的题目。我的工作主要落在这两处。"
+     data-en="Credible evaluation rests on two things: a reproducible run-and-review pipeline, and tasks that reflect real-world scenarios. My work falls mainly in these two areas."></p>
 
-  <h3 data-zh="基础设施搭建" data-en="Infrastructure">基础设施搭建</h3>
+  <h3 data-zh="评测基础设施" data-en="Evaluation infrastructure">评测基础设施</h3>
   <ul>
-    <li data-zh="<b>cctask-qa-platform</b>：适用于 harbor task 评测题目的质检与运行平台，涵盖题目格式检验、静态质检、运行、检验、轨迹分析的完整评测流程。"
-        data-en="<b>cctask-qa-platform</b>: a review-and-run platform for harbor task evaluation items, covering the whole flow &mdash; format checks, static review, running, verification and trajectory analysis."></li>
+    <li data-zh="<b>cctask-qa-platform</b>：面向 harbor task 评测题目的质检与运行平台，覆盖从格式校验、静态质检、运行、验证到轨迹分析的完整评测流程。"
+        data-en="<b>cctask-qa-platform</b>: a review-and-run platform for harbor-task evaluation items, spanning the full pipeline from format validation and static review through execution and verification to trajectory analysis."></li>
     <li class="shots">
       <a href="assets/cctask-qa-platform.png"><img src="assets/cctask-qa-platform.png" alt="cctask-qa-platform 的测试执行步骤"></a>
       <a href="assets/cctask-qa-difficulty.png"><img src="assets/cctask-qa-difficulty.png" alt="cctask-qa-platform 的难度评级步骤"></a>
     </li>
-    <li data-zh="<b>bench-qc</b>：轻量的质检工具，每道题输出一张质检卡，列出题面、答案、评分器等方面的问题和证据。这里的「静态」指不让被测模型做题：质检模型只读题，题目自带的评分器只给参考解和几种构造出来的答案打分。"
-        data-en="<b>bench-qc</b>: a light review tool that prints one card per task, listing problems and the evidence for them in the prompt, the answer and the grader. &ldquo;Static&rdquo; means the model under test never solves the task: the reviewing model only reads it, and the task&rsquo;s own grader scores the reference solution plus a few constructed answers."></li>
+    <li data-zh="<b>bench-qc</b>：轻量的静态质检工具，为每道题生成一张质检卡，逐项列出题面、参考答案与评分器中的问题及对应证据。所谓「静态」，指全程不运行被测模型：质检模型仅阅读题目，题目自带的评分器也只对参考解与若干构造答案打分。"
+        data-en="<b>bench-qc</b>: a lightweight static review tool that produces one review card per task, itemizing issues &mdash; with supporting evidence &mdash; in the prompt, the reference answer and the grader. &ldquo;Static&rdquo; means the model under test is never run: the reviewing model only reads the task, and the task&rsquo;s own grader scores only the reference solution and a few constructed answers."></li>
   </ul>
 
-  <h3 data-zh="垂类评测集构建" data-en="Domain evaluation sets">垂类评测集构建</h3>
+  <h3 data-zh="垂类评测集构建" data-en="Domain-specific evaluation sets">垂类评测集构建</h3>
   <ul>
-    <li data-zh="<b>DiverseCC</b>：收集公司内部各专业员工办公所涉及的垂类方向题目，例如前后端开发、UI 与游戏设计、客户端开发、模型训练，用于 coding 方向的模型能力评估与训练。目前在已有评测框架上补齐不同评测任务各自需要的运行环境与验证环境，让训练部门后续能批量规模化使用。"
-        data-en="<b>DiverseCC</b>: tasks collected from what colleagues in different specialities actually do at work &mdash; front-end and back-end development, UI and game design, client development, model training &mdash; used to evaluate and train coding ability. On top of the existing evaluation framework I am filling in the run-time and verification environments that different kinds of task each need, so the training teams can use them at scale later."></li>
+    <li data-zh="<b>DiverseCC</b>：取材于真实办公场景中各专业方向的任务，涵盖前后端开发、UI 与游戏设计、客户端开发、模型训练等，用于 coding 方向模型能力的评估与训练。目前在既有评测框架之上，为不同类型的任务补齐各自所需的运行与验证环境，使其能够规模化地支撑训练。"
+        data-en="<b>DiverseCC</b>: tasks drawn from the real work of different specialities &mdash; front-end and back-end development, UI and game design, client development, model training &mdash; used to evaluate and train coding ability. On top of the existing evaluation framework, I build out the run-time and verification environments each task type requires, so they can support training at scale."></li>
     <li class="shot">
       <a href="assets/diversecc.png"><img src="assets/diversecc.png" alt="DiverseCC 的任务提案列表"></a>
     </li>
-    <li data-zh="<b>cross-source multi-file search</b>：跨来源、多文件的检索任务。材料散在代码仓库、文档、邮件和聊天记录里，答案要交叉核对几份材料才定得下来。<a href=&quot;cross-source-search.html&quot;>介绍页 →</a>"
-        data-en="<b>cross-source multi-file search</b>: the material sits across a repo, documents, mail and chat, and the answer only settles once several sources agree. <a href=&quot;cross-source-search.html&quot;>Overview page →</a>"></li>
-    <li data-zh="<b>音视频编辑任务评测</b>：链接后续补上。"
-        data-en="<b>Audio and video editing evaluation</b>: link to follow."></li>
+    <li data-zh="<b>cross-source multi-file search</b>：跨来源、多文件的检索任务；证据分散在代码仓库、文档、邮件与聊天记录等多个信息源中，最终答案需交叉核对多份材料方能确定。<a href=&quot;cross-source-search.html&quot;>介绍页 →</a>"
+        data-en="<b>cross-source multi-file search</b>: a cross-source, multi-file retrieval task; the evidence is spread across a repository, documents, mail and chat, and the answer is settled only by cross-checking several sources. <a href=&quot;cross-source-search.html&quot;>Overview page →</a>"></li>
+    <li data-zh="<b>音视频编辑任务评测</b>：面向音视频编辑场景的模型能力评测，链接后续补充。"
+        data-en="<b>Audio and video editing evaluation</b>: model evaluation for audio and video editing tasks; link to follow."></li>
   </ul>
 </section>
 
