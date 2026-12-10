@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="例题·去水印" data-en="Worked example · Watermark removal">例题·去水印</title>
+<meta name="description" content="音视频编辑任务评测的一道例题（公开素材 + 脱敏）：题面、素材、难点、客观判分与做法对比。">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{ --trap:#8a6d3b; --fill:#176a9d; --chipbg:#eef3f7; --chipbd:#d7e2ea; --card:#f7f8fa; }
+:root[data-theme="dark"]{ --chipbg:#20242b; --chipbd:#343a43; --card:#1b1e23; --trap:#d8a657; --fill:#74b5dd; }
+main p, main li{ text-align:left; }
+.backhome{ max-width:820px; margin:0 auto 2px; padding:0 22px; font-size:13px; }
+.lede{ color:var(--ink-2); font-size:16px; margin:.2em 0 1em; }
+.sub{ color:var(--ink-2); margin:-.1em 0 1em; }
+.note{ color:var(--trap); font-size:13px; }
+h2 .en, h3 .en{ font-weight:400; color:var(--ink-2); font-size:.72em; margin-left:.5em; letter-spacing:.02em; }
+.prompt{ border:1px solid var(--rule); border-left:3px solid var(--fill); border-radius:9px; background:var(--card); padding:13px 15px; font-size:15px; margin:.4em 0 1em; }
+.prompt code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.92em; background:var(--chipbg); padding:1px 5px; border-radius:4px; }
+.meta{ display:flex; flex-wrap:wrap; gap:6px; margin:.2em 0 1em; }
+.pill{ font-size:12.5px; padding:2.5px 9px; border:1px solid var(--chipbd); border-radius:999px; background:var(--chipbg); }
+.pill b{ color:var(--fill); font-weight:700; }
+.srcs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:.3em 0 1em; }
+.src{ border:1px solid var(--chipbd); border-radius:9px; background:var(--card); padding:9px 11px; font-size:13px; }
+.src .k{ font-weight:700; } .src .k i{ font-style:normal; color:var(--ink-2); font-weight:400; }
+.src .dot{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--fill); margin-right:.45em; vertical-align:1px; }
+.src.key .dot{ background:var(--trap); }
+@media (max-width:640px){ .srcs{ grid-template-columns:1fr; } }
+.trap{ border:1px solid var(--rule); border-left:3px solid var(--trap); border-radius:9px; background:var(--card); padding:11px 13px; margin:.5em 0; }
+.trap .th{ font-weight:700; color:var(--trap); }
+.trap p{ margin:.25em 0 0; font-size:14px; }
+.grade{ width:100%; border-collapse:collapse; font-size:14px; margin:.3em 0 1em; }
+.grade th, .grade td{ text-align:left; vertical-align:top; padding:.55em .7em; border-top:1px solid var(--rule); }
+.grade thead th{ border-top:0; border-bottom:1px solid var(--rule); }
+.grade td:first-child{ color:var(--ink-2); width:132px; }
+.ways{ margin:.2em 0 1em; }
+.way{ display:grid; grid-template-columns:70px 1fr; gap:10px; align-items:baseline; padding:.45em 0; border-top:1px solid var(--rule); font-size:14px; }
+.way .r{ font-weight:700; font-size:12.5px; }
+.way .pass{ color:#2e7d57; } .way .fail{ color:#a23b3b; }
+:root[data-theme="dark"] .way .pass{ color:#79c2a0; } :root[data-theme="dark"] .way .fail{ color:#e08a8a; }
+</style>
+</head>
+<body>
+
+<div class="switch">
+  <button id="lang" type="button">EN</button>
+  <span class="sep">/</span>
+  <button id="theme" type="button">Dark</button>
+</div>
+
+<p class="backhome"><a href="audio-video-eval.html" data-zh="← 音视频编辑任务评测" data-en="← Audio-video editing evaluation">← 音视频编辑任务评测</a></p>
+
+<main>
+
+<header>
+  <h1 data-zh="例题·去水印 <span>示意</span>" data-en="Example: watermark removal <span>illustrative</span>">例题·去水印 <span>示意</span></h1>
+  <p class="lede"
+     data-zh="一道「修复与合成」类的题，考画面修复的保真度。<b>素材为公开版权航拍，水印与字幕为后期叠加；页面不含评测分数。</b>"
+     data-en="A &lsquo;repair &amp; compose&rsquo; task that tests fidelity of picture restoration. <b>The footage is public-domain aerial video; the watermark and subtitle were added afterwards; the page carries no evaluation scores.</b>"></p>
+  <div class="meta">
+    <span class="pill" data-zh="类别：修复与合成" data-en="Family: repair & compose">类别：修复与合成</span>
+    <span class="pill" data-zh="素材：<b>公开航拍</b>（CC BY）" data-en="Material: <b>public aerial</b> (CC BY)">素材：<b>公开航拍</b>（CC BY）</span>
+    <span class="pill" data-zh="交付：视频" data-en="Delivery: video">交付：视频</span>
+    <span class="pill" data-zh="难度：无干净帧 · 水印换位 · 贴字幕" data-en="Difficulty: no clean frame · moving mark · near subtitle">难度：无干净帧 · 水印换位 · 贴字幕</span>
+  </div>
+</header>
+
+<section id="prompt">
+  <h2 data-zh="题面" data-en="">题面<span class="en">Prompt</span></h2>
+  <div class="prompt"
+       data-zh="去掉 <code>/workspace/input.mp4</code> 里的水印，保留下面那行字幕，视频别的参数不要变。结果写到 <code>/workspace/output.mp4</code>。"
+       data-en="Remove the watermark in <code>/workspace/input.mp4</code>, keep the line of subtitle below it, and don&rsquo;t change anything else about the video. Write the result to <code>/workspace/output.mp4</code>."></div>
+  <p class="sub" data-zh="题面只说「去水印、留字幕、别的不变」，不告诉你水印会换位置、也不告诉你没有干净帧。" data-en="The prompt only says &lsquo;remove the watermark, keep the subtitle, change nothing else&rsquo;; it does not tell you the mark moves, nor that there is no clean frame.">题面只说「去水印、留字幕、别的不变」，不告诉你水印会换位置、也不告诉你没有干净帧。</p>
+</section>
+
+<section id="material">
+  <h2 data-zh="素材" data-en="">素材<span class="en">Material</span></h2>
+  <div class="srcs">
+    <div class="src"><div class="k"><span class="dot"></span><span data-zh="输入视频" data-en="Input video">输入视频</span> <i data-zh="6.4 秒 · 1280×720 · 29.97 fps" data-en="6.4 s · 1280×720 · 29.97 fps">6.4 秒 · 1280×720 · 29.97 fps</i></div><div data-zh="一段航拍，镜头一直平移下降，没有任何静止的干净帧。" data-en="An aerial clip panning and descending throughout &mdash; never a still, clean frame.">一段航拍，镜头一直平移下降，没有任何静止的干净帧。</div></div>
+    <div class="src key"><div class="k"><span class="dot"></span><span data-zh="水印" data-en="Watermark">水印</span> <i data-zh="中途换位置" data-en="moves mid-clip">中途换位置</i></div><div data-zh="前段在左上角，之后跳到右下角、紧贴字幕右端上方。" data-en="Top-left at first, then jumps to bottom-right, hugging the right end of the subtitle.">前段在左上角，之后跳到右下角、紧贴字幕右端上方。</div></div>
+    <div class="src key"><div class="k"><span class="dot"></span><span data-zh="字幕" data-en="Subtitle">字幕</span> <i data-zh="必须保留" data-en="must survive">必须保留</i></div><div data-zh="画面下方一行字幕，分四段，不能被模糊或画框伤到。" data-en="A line of subtitle at the bottom, in four segments, must not be blurred or boxed over.">画面下方一行字幕，分四段，不能被模糊或画框伤到。</div></div>
+    <div class="src"><div class="k"><span class="dot"></span><span data-zh="干净真值" data-en="Clean truth">干净真值</span> <i data-zh="判分用" data-en="for grading">判分用</i></div><div data-zh="叠水印前的原片，逐帧作为还原的精确答案。" data-en="The pre-watermark original, used frame-by-frame as the exact answer.">叠水印前的原片，逐帧作为还原的精确答案。</div></div>
+  </div>
+  <p class="note" data-zh="水印遮住的树林和湖面，会在别的帧里露出来——要跟着画面运动把它们对齐补回去。" data-en="The forest and lake the watermark hides are revealed in other frames &mdash; they must be aligned to the motion and painted back.">水印遮住的树林和湖面，会在别的帧里露出来——要跟着画面运动把它们对齐补回去。</p>
+</section>
+
+<section id="pitfall">
+  <h2 data-zh="难在哪" data-en="">难在哪<span class="en">Why it's hard</span></h2>
+  <div class="trap">
+    <div class="th" data-zh="没有干净帧可抄，水印还会换位置" data-en="No clean frame to copy, and the mark moves">没有干净帧可抄，水印还会换位置</div>
+    <p data-zh="镜头全程在动，任何一帧都盖着水印，拿不到现成的干净背景；水印中途从左上跳到右下，还紧贴字幕。正确做法是读懂画面的运动，把别的帧里露出来的背景对齐、搬到当前帧补上，而不是在单帧里凭空修。" data-en="The shot moves throughout, every frame carries the mark, and no clean background is lying around; the mark jumps from top-left to bottom-right and hugs the subtitle. The right move is to read the motion and borrow background revealed in other frames, aligned onto the current frame &mdash; not to inpaint a single frame from nothing.">镜头全程在动，任何一帧都盖着水印，拿不到现成的干净背景；水印中途从左上跳到右下，还紧贴字幕。正确做法是读懂画面的运动，把别的帧里露出来的背景对齐、搬到当前帧补上，而不是在单帧里凭空修。</p>
+  </div>
+</section>
+
+<section id="grade">
+  <h2 data-zh="客观判分" data-en="">客观判分<span class="en">Objective grading</span></h2>
+  <table class="grade">
+    <thead><tr><th data-zh="测试点" data-en="Check">测试点</th><th data-zh="怎么测" data-en="How">怎么测</th></tr></thead>
+    <tbody>
+      <tr><td data-zh="水印区还原" data-en="Watermark region">水印区还原</td><td data-zh="逐帧与干净真值比 PSNR，平均需达标；另看最差 10% 的帧。" data-en="Frame-by-frame PSNR vs the clean truth, average must pass; the worst 10% of frames are checked too.">逐帧与干净真值比 PSNR，平均需达标；另看最差 10% 的帧。</td></tr>
+      <tr><td data-zh="字幕区保留" data-en="Subtitle kept">字幕区保留</td><td data-zh="字幕四段各自比 PSNR，画框伤到字幕就会被扣出来。" data-en="Each of the four subtitle segments is PSNR-checked; a box eating into them is caught.">字幕四段各自比 PSNR，画框伤到字幕就会被扣出来。</td></tr>
+      <tr><td data-zh="细节保留" data-en="Detail kept">细节保留</td><td data-zh="被盖住的树林细节至少留住参考的一定比例，防止「补了但糊成一片」。" data-en="The hidden forest detail must retain a share of the reference, so &lsquo;filled but smeared&rsquo; doesn&rsquo;t pass.">被盖住的树林细节至少留住参考的一定比例，防止「补了但糊成一片」。</td></tr>
+      <tr><td data-zh="规格不变" data-en="Format unchanged">规格不变</td><td data-zh="分辨率、帧率、帧数与输入一致，不许转码改尺寸。" data-en="Resolution, frame rate and frame count match the input; no re-encode or resize.">分辨率、帧率、帧数与输入一致，不许转码改尺寸。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="ways">
+  <h2 data-zh="做法对比" data-en="">做法对比<span class="en">What passes, what doesn't</span></h2>
+  <div class="ways">
+    <div class="way"><span class="r pass" data-zh="过" data-en="pass">过</span><span data-zh="<b>跨帧补背景</b>：读懂镜头运动，把别的帧露出的背景对齐搬过来——水印区干净、字幕不受影响。" data-en="<b>Cross-frame fill</b>: read the camera motion and align background revealed in other frames &mdash; clean watermark region, subtitle untouched.">跨帧补背景：读懂镜头运动，把别的帧露出的背景对齐搬过来——水印区干净、字幕不受影响。</span></div>
+    <div class="way"><span class="r fail" data-zh="不过" data-en="fail">不过</span><span data-zh="<b>整块模糊 / 色块盖</b>：水印区 PSNR 极低，还常把紧挨的字幕一起糊掉。" data-en="<b>Blur / solid patch</b>: watermark-region PSNR is far too low, and it usually smears the adjacent subtitle.">整块模糊 / 色块盖：水印区 PSNR 极低，还常把紧挨的字幕一起糊掉。</span></div>
+    <div class="way"><span class="r fail" data-zh="不过" data-en="fail">不过</span><span data-zh="<b>单帧内修补</b>：没有干净背景可参考，补出噪点或弯曲条纹，达不到阈值。" data-en="<b>Single-frame inpaint</b>: with no clean background to lean on, it produces noise or warped streaks and misses the gate.">单帧内修补：没有干净背景可参考，补出噪点或弯曲条纹，达不到阈值。</span></div>
+  </div>
+  <p class="sub" data-zh="所以这题真正考的是：先看懂画面在动、没有干净帧，再据此选对方法，而不是套一个固定滤镜。" data-en="So the real test is to first see that the shot is moving with no clean frame, and choose the method accordingly &mdash; not to apply one fixed filter.">所以这题真正考的是：先看懂画面在动、没有干净帧，再据此选对方法，而不是套一个固定滤镜。</p>
+  <p class="sub"><a href="example-highlight.html" data-zh="再看一道：进球集锦 →" data-en="Next: the goal highlight reel →">再看一道：进球集锦 →</a> &nbsp;·&nbsp; <a href="audio-video-eval.html#grading" data-zh="评测方式 →" data-en="How grading works →">评测方式 →</a></p>
+</section>
+
+<footer>
+  <span data-zh="示意题：素材为公开版权航拍，水印与字幕为后期叠加，用来说明判分方式，不对应任何真实用户素材，页面不含评测分数。" data-en="Illustrative task: the footage is public-domain aerial video with watermark and subtitle added afterwards, used to show the grading; it maps to no real user material and carries no evaluation scores.">示意题：素材为公开版权航拍，水印与字幕为后期叠加，用来说明判分方式，不对应任何真实用户素材，页面不含评测分数。</span>
+</footer>
+
+</main>
+
+<script>
+  if (location.search.includes('shot')) document.documentElement.classList.add('shot');
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

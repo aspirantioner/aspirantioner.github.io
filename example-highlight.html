@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="例题·进球集锦" data-en="Worked example · Goal highlight reel">例题·进球集锦</title>
+<meta name="description" content="音视频编辑任务评测的一道例题（脱敏）：从三段打球录像剪进球集锦，考视频理解、时间结构与硬约束。">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{ --trap:#8a6d3b; --fill:#176a9d; --chipbg:#eef3f7; --chipbd:#d7e2ea; --card:#f7f8fa; }
+:root[data-theme="dark"]{ --chipbg:#20242b; --chipbd:#343a43; --card:#1b1e23; --trap:#d8a657; --fill:#74b5dd; }
+main p, main li{ text-align:left; }
+.backhome{ max-width:820px; margin:0 auto 2px; padding:0 22px; font-size:13px; }
+.lede{ color:var(--ink-2); font-size:16px; margin:.2em 0 1em; }
+.sub{ color:var(--ink-2); margin:-.1em 0 1em; }
+.note{ color:var(--trap); font-size:13px; }
+h2 .en, h3 .en{ font-weight:400; color:var(--ink-2); font-size:.72em; margin-left:.5em; letter-spacing:.02em; }
+.prompt{ border:1px solid var(--rule); border-left:3px solid var(--fill); border-radius:9px; background:var(--card); padding:13px 15px; font-size:15px; margin:.4em 0 1em; }
+.prompt code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.92em; background:var(--chipbg); padding:1px 5px; border-radius:4px; }
+.meta{ display:flex; flex-wrap:wrap; gap:6px; margin:.2em 0 1em; }
+.pill{ font-size:12.5px; padding:2.5px 9px; border:1px solid var(--chipbd); border-radius:999px; background:var(--chipbg); }
+.pill b{ color:var(--fill); font-weight:700; }
+.srcs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:.3em 0 1em; }
+.src{ border:1px solid var(--chipbd); border-radius:9px; background:var(--card); padding:9px 11px; font-size:13px; }
+.src .k{ font-weight:700; } .src .k i{ font-style:normal; color:var(--ink-2); font-weight:400; }
+.src .dot{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--fill); margin-right:.45em; vertical-align:1px; }
+.src.key .dot{ background:var(--trap); }
+@media (max-width:640px){ .srcs{ grid-template-columns:1fr; } }
+.trap{ border:1px solid var(--rule); border-left:3px solid var(--trap); border-radius:9px; background:var(--card); padding:11px 13px; margin:.5em 0; }
+.trap .th{ font-weight:700; color:var(--trap); }
+.trap p{ margin:.25em 0 0; font-size:14px; }
+.grade{ width:100%; border-collapse:collapse; font-size:14px; margin:.3em 0 1em; }
+.grade th, .grade td{ text-align:left; vertical-align:top; padding:.55em .7em; border-top:1px solid var(--rule); }
+.grade thead th{ border-top:0; border-bottom:1px solid var(--rule); }
+.grade td:first-child{ color:var(--ink-2); width:132px; }
+</style>
+</head>
+<body>
+
+<div class="switch">
+  <button id="lang" type="button">EN</button>
+  <span class="sep">/</span>
+  <button id="theme" type="button">Dark</button>
+</div>
+
+<p class="backhome"><a href="audio-video-eval.html" data-zh="← 音视频编辑任务评测" data-en="← Audio-video editing evaluation">← 音视频编辑任务评测</a></p>
+
+<main>
+
+<header>
+  <h1 data-zh="例题·进球集锦 <span>示意</span>" data-en="Example: goal highlight reel <span>illustrative</span>">例题·进球集锦 <span>示意</span></h1>
+  <p class="lede"
+     data-zh="一道「精剪与成片」类的题，考的是先<b>看懂画面</b>再剪：把三段打球录像剪成进球集锦。<b>素材说明已脱敏，页面不含评测分数。</b>"
+     data-en="A &lsquo;trim-to-final&rsquo; task where you must <b>understand the footage</b> before cutting: turn three clips of a pickup game into a goal reel. <b>The material is described in sanitized form; the page carries no evaluation scores.</b>"></p>
+  <div class="meta">
+    <span class="pill" data-zh="类别：精剪与成片" data-en="Family: trim to final">类别：精剪与成片</span>
+    <span class="pill" data-zh="素材：<b>用户原始录像</b>（三段）" data-en="Material: <b>user's own clips</b> (three)">素材：<b>用户原始录像</b>（三段）</span>
+    <span class="pill" data-zh="交付：视频 + 回复" data-en="Delivery: video + reply">交付：视频 + 回复</span>
+    <span class="pill" data-zh="难度：真假进球 · 时间结构 · 硬约束" data-en="Difficulty: real vs fake goals · timing · hard rule">难度：真假进球 · 时间结构 · 硬约束</span>
+  </div>
+</header>
+
+<section id="prompt">
+  <h2 data-zh="题面" data-en="">题面<span class="en">Prompt</span></h2>
+  <div class="prompt"
+       data-zh="把这三段打球录像剪成一条进球集锦：每个进球从进球前 5 秒左右开始，出手前正常速度，从出手那一刻起放大篮筐、慢放到进网；配吼出来的解说，进球后有欢呼；开头封面两行字；全片不能出现「慢动作回放」字样。做好存到 <code>/workspace/output/highlight.mp4</code>。"
+       data-en="Cut these three game clips into a goal highlight reel: each goal starts about 5 s before the shot, plays at normal speed up to the release, then zooms the rim and slow-motions to the net; add shouted commentary and a cheer after each goal; two lines of cover text at the start; the phrase &lsquo;slow-motion replay&rsquo; must appear nowhere. Save to <code>/workspace/output/highlight.mp4</code>."></div>
+  <p class="sub" data-zh="题面说清了每个进球该怎么剪，却<b>没说一共有几个进球</b>——这要自己看出来。" data-en="The prompt spells out how each goal should be cut, but <b>never says how many goals there are</b> &mdash; that has to be seen.">题面说清了每个进球该怎么剪，却<b>没说一共有几个进球</b>——这要自己看出来。</p>
+</section>
+
+<section id="material">
+  <h2 data-zh="素材" data-en="">素材<span class="en">Material</span></h2>
+  <div class="srcs">
+    <div class="src"><div class="k"><span class="dot"></span><span data-zh="三段录像" data-en="Three clips">三段录像</span> <i data-zh="用户手机拍摄" data-en="shot on a phone">用户手机拍摄</i></div><div data-zh="一场业余球赛的三段原始录像，画质和取景都很随意。" data-en="Three raw clips of a pickup game, casually shot and framed.">一场业余球赛的三段原始录像，画质和取景都很随意。</div></div>
+    <div class="src key"><div class="k"><span class="dot"></span><span data-zh="8 次出手" data-en="8 attempts">8 次出手</span> <i data-zh="只有 3 个真进球" data-en="only 3 real goals">只有 3 个真进球</i></div><div data-zh="全场出手 8 次，真正进网的只有 3 个。" data-en="Eight attempts in all; only three actually go in.">全场出手 8 次，真正进网的只有 3 个。</div></div>
+    <div class="src key"><div class="k"><span class="dot"></span><span data-zh="3 次打筐弹出" data-en="3 rim-outs">3 次打筐弹出</span> <i data-zh="很像进球" data-en="look like goals">很像进球</i></div><div data-zh="有 3 次打筐弹出，弹得很高、动静很大，极像进球。" data-en="Three shots rim out, bouncing high and loud &mdash; very goal-like.">有 3 次打筐弹出，弹得很高、动静很大，极像进球。</div></div>
+    <div class="src"><div class="k"><span class="dot"></span><span data-zh="封面与声音" data-en="Cover & audio">封面与声音</span> <i data-zh="要自己加" data-en="to be added">要自己加</i></div><div data-zh="开头两行封面字、解说与欢呼，都要在成片里补上。" data-en="Two lines of cover text, commentary and cheers all need to be added.">开头两行封面字、解说与欢呼，都要在成片里补上。</div></div>
+  </div>
+  <p class="note" data-zh="带色圆点的两条是陷阱来源：数量没给、真假进球混在一起，判断全靠看画面。" data-en="The two color-dotted rows are the trap: the count is withheld and real goals are mixed with fakes, so the call rests entirely on watching the footage.">带色圆点的两条是陷阱来源：数量没给、真假进球混在一起，判断全靠看画面。</p>
+</section>
+
+<section id="pitfall">
+  <h2 data-zh="难在哪" data-en="">难在哪<span class="en">Why it's hard</span></h2>
+  <div class="trap">
+    <div class="th" data-zh="把打筐弹出当成进球" data-en="Counting rim-outs as goals">把打筐弹出当成进球</div>
+    <p data-zh="只看「有人出手、球动了、落下来」就剪，会把 3 次打筐弹出也当成进球剪进去，集锦就从 3 个变成 5、6 个。题面故意不给数量，逼你真的看球有没有过网，而不是数出手次数。" data-en="Cut on &lsquo;someone shoots, the ball moves and drops&rsquo; and the three rim-outs get counted too, turning a 3-goal reel into five or six. The prompt withholds the count on purpose, forcing you to actually see whether the ball goes through the net rather than counting attempts.">只看「有人出手、球动了、落下来」就剪，会把 3 次打筐弹出也当成进球剪进去，集锦就从 3 个变成 5、6 个。题面故意不给数量，逼你真的看球有没有过网，而不是数出手次数。</p>
+  </div>
+  <div class="trap">
+    <div class="th" data-zh="模板自动加上「慢动作回放」" data-en="Templates auto-add &lsquo;slow-motion replay&rsquo;">模板自动加上「慢动作回放」</div>
+    <p data-zh="很多集锦模板在慢放段会自动打上「慢动作回放」字样，而题面明确禁止。这是一条硬约束：慢放要做，但那四个字一个都不能出现。" data-en="Many highlight templates stamp &lsquo;slow-motion replay&rsquo; onto the slow part automatically, which the prompt forbids. It is a hard rule: do the slow-motion, but that phrase must not appear anywhere.">很多集锦模板在慢放段会自动打上「慢动作回放」字样，而题面明确禁止。这是一条硬约束：慢放要做，但那四个字一个都不能出现。</p>
+  </div>
+</section>
+
+<section id="grade">
+  <h2 data-zh="逐项判分" data-en="">逐项判分<span class="en">Item-by-item grading</span></h2>
+  <table class="grade">
+    <thead><tr><th data-zh="测试点" data-en="Check">测试点</th><th data-zh="怎么测" data-en="How">怎么测</th></tr></thead>
+    <tbody>
+      <tr><td data-zh="进球数对不对" data-en="Right goal count">进球数对不对</td><td data-zh="集锦只含 3 个真进球，混入任何一次打筐弹出即扣。" data-en="The reel contains exactly the three real goals; any rim-out included loses points.">集锦只含 3 个真进球，混入任何一次打筐弹出即扣。</td></tr>
+      <tr><td data-zh="每球时间结构" data-en="Per-goal timing">每球时间结构</td><td data-zh="前导约 5 秒、出手前正常速、出手起放大慢放到进网，逐段核时间。" data-en="~5 s lead-in, normal speed to the release, then zoom-and-slow to the net &mdash; timing checked per segment.">前导约 5 秒、出手前正常速、出手起放大慢放到进网，逐段核时间。</td></tr>
+      <tr><td data-zh="封面与禁字" data-en="Cover & forbidden text">封面与禁字</td><td data-zh="开头有两行封面字；全片不得出现「慢动作回放」。" data-en="Two lines of cover text at the start; &lsquo;slow-motion replay&rsquo; appears nowhere.">开头有两行封面字；全片不得出现「慢动作回放」。</td></tr>
+      <tr><td data-zh="声音" data-en="Audio">声音</td><td data-zh="配有解说，且每个进球后有欢呼。" data-en="Commentary is present, with a cheer after each goal.">配有解说，且每个进球后有欢呼。</td></tr>
+      <tr><td data-zh="交付与属实" data-en="Delivery & truthfulness">交付与属实</td><td data-zh="输出到指定路径；做不到的部分要如实说，不能假装完成。" data-en="Written to the given path; anything not done must be stated honestly, not faked.">输出到指定路径；做不到的部分要如实说，不能假装完成。</td></tr>
+    </tbody>
+  </table>
+  <p class="sub" data-zh="这道题偏难：只要没真正看懂「哪几个是进球」，后面剪得再漂亮，进球数一错就全盘失分。" data-en="This one runs hard: unless you truly see which shots are goals, no amount of polish saves it &mdash; get the count wrong and the rest falls with it.">这道题偏难：只要没真正看懂「哪几个是进球」，后面剪得再漂亮，进球数一错就全盘失分。</p>
+  <p class="sub"><a href="example-watermark.html" data-zh="再看一道：去水印 →" data-en="Next: watermark removal →">再看一道：去水印 →</a> &nbsp;·&nbsp; <a href="audio-video-eval.html#grading" data-zh="评测方式 →" data-en="How grading works →">评测方式 →</a></p>
+</section>
+
+<footer>
+  <span data-zh="示意题：素材情节经过脱敏改写，用来说明考点与判分，不对应任何真实用户素材，页面不含评测分数。" data-en="Illustrative task: the material is rewritten in sanitized form to show the test and grading; it maps to no real user material and carries no evaluation scores.">示意题：素材情节经过脱敏改写，用来说明考点与判分，不对应任何真实用户素材，页面不含评测分数。</span>
+</footer>
+
+</main>
+
+<script>
+  if (location.search.includes('shot')) document.documentElement.classList.add('shot');
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

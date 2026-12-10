@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="音视频编辑任务评测" data-en="Audio-Video Editing Evaluation">音视频编辑任务评测</title>
+<meta name="description" content="面向自然语言驱动的音视频编辑 Agent 的端到端评测：任务取自真实用户需求，用可客观核对的方式逐项判分。">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{ --trap:#8a6d3b; --fill:#176a9d; --chipbg:#eef3f7; --chipbd:#d7e2ea; --card:#f7f8fa; }
+:root[data-theme="dark"]{ --chipbg:#20242b; --chipbd:#343a43; --card:#1b1e23; --trap:#d8a657; --fill:#74b5dd; }
+main p, main li{ text-align:left; }
+.backhome{ max-width:820px; margin:0 auto 2px; padding:0 22px; font-size:13px; }
+.lede{ color:var(--ink-2); font-size:17px; margin:.2em 0 1.1em; }
+.anchors{ display:flex; flex-wrap:wrap; gap:.2em .1em; margin:.2em 0 1.4em; font-size:14px; }
+.anchors .sep{ color:var(--rule); margin:0 .55em; }
+.sub{ color:var(--ink-2); margin:-.2em 0 1em; }
+.note{ color:var(--trap); font-size:13px; }
+h2 .en, h3 .en{ font-weight:400; color:var(--ink-2); font-size:.74em; margin-left:.5em; letter-spacing:.02em; }
+
+/* 任务图谱：类别条形 */
+.axis{ list-style:none; margin:.4em 0 .6em -22px; padding:0; }
+.axis li{ display:grid; grid-template-columns:132px 1fr 46px; align-items:center; gap:10px; margin:.5em 0; text-align:left; }
+.axis .lbl{ font-size:14.5px; font-weight:700; }
+.axis .track{ height:12px; border-radius:6px; background:var(--chipbg); overflow:hidden; }
+.axis .track i{ display:block; height:100%; border-radius:6px; background:var(--fill); width:var(--w); }
+.axis .cnt{ font-size:13px; color:var(--ink-2); text-align:right; font-variant-numeric:tabular-nums; }
+.axis .rep{ grid-column:2/4; color:var(--ink-2); font-size:12.5px; margin:-.2em 0 0; }
+@media (prefers-reduced-motion:no-preference){ .axis .track i{ animation:grow .9s var(--ease) both; } @keyframes grow{ from{width:0;} to{width:var(--w);} } }
+:root.shot .axis .track i{ animation:none; }
+
+/* 对比表 */
+.cmp{ width:100%; border-collapse:collapse; margin:.4em 0 1em; font-size:14px; }
+.cmp th, .cmp td{ text-align:left; vertical-align:top; padding:.6em .7em; border-top:1px solid var(--rule); }
+.cmp thead th{ border-top:0; border-bottom:1px solid var(--rule); font-weight:700; }
+.cmp td:first-child, .cmp th:first-child{ color:var(--ink-2); width:116px; }
+.cmp td.ours{ background:var(--card); }
+
+/* 判分：有序步骤 */
+.route{ counter-reset:rt; list-style:none; margin:.3em 0 1em -22px; padding:0; }
+.route li{ position:relative; padding-left:32px; margin:.5em 0; font-size:14px; }
+.route li::before{ counter-increment:rt; content:counter(rt); position:absolute; left:0; top:0; width:20px; height:20px; border-radius:50%; background:var(--fill); color:#fff; font-size:11px; display:grid; place-items:center; }
+.gates{ display:flex; flex-wrap:wrap; gap:6px; margin:.4em 0 0; }
+.gate{ font-size:13px; padding:2.5px 10px; border:1px solid var(--chipbd); border-radius:999px; background:var(--chipbg); }
+
+/* 造题流程 */
+.pipe{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:.5em 0 .4em; counter-reset:st; }
+.pstep{ position:relative; border:1px solid var(--rule); border-radius:9px; padding:10px 12px 10px 34px; background:var(--card); font-size:13.5px; }
+.pstep::before{ counter-increment:st; content:counter(st); position:absolute; left:10px; top:10px; width:17px; height:17px; border-radius:50%; background:var(--fill); color:#fff; font-size:11px; display:grid; place-items:center; font-family:var(--f-text); }
+.pstep .t{ font-weight:700; } .pstep .x{ color:var(--ink-2); display:block; margin-top:.15em; }
+@media (max-width:640px){ .pipe{ grid-template-columns:1fr; } }
+
+/* 例题卡片 */
+.cards2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:.5em 0 1em; }
+.lcard{ display:block; border:1px solid var(--rule); border-radius:11px; background:var(--card); padding:15px 16px; color:inherit; transition:border-color .15s var(--ease); }
+.lcard:hover{ border-color:var(--fill); color:inherit; }
+.lcard .lk{ font-weight:700; font-size:15px; }
+.lcard .lk .tk{ color:var(--ink-2); font-weight:400; font-size:.86em; margin-left:.4em; }
+.lcard .lt{ color:var(--ink-2); font-size:13.5px; margin:.4em 0 .55em; }
+.lcard .go{ color:var(--fill); font-size:13.5px; font-weight:700; }
+@media (max-width:640px){ .cards2{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="switch">
+  <button id="lang" type="button">EN</button>
+  <span class="sep">/</span>
+  <button id="theme" type="button">Dark</button>
+</div>
+
+<p class="backhome"><a href="./" data-zh="← 返回主页" data-en="← Home">← 返回主页</a></p>
+
+<main>
+
+<header>
+  <h1 data-zh="音视频编辑任务评测 <span>Audio-Video Editing</span>" data-en="Audio-Video Editing Evaluation <span>Benchmark</span>">音视频编辑任务评测 <span>Audio-Video Editing</span></h1>
+  <p class="lede"
+     data-zh="一套面向<b>自然语言驱动的音视频编辑 Agent</b> 的端到端评测集。用户用一句话把编辑需求交给 Agent——去水印、精剪、声画对齐、换背景、转竖屏——评测要看它能不能真的交出一条可用的成品，而且这条成品要能被<b>客观核对</b>，而不只是「看起来对」。"
+     data-en="An end-to-end benchmark for <b>natural-language-driven audio-video editing agents</b>. A user hands the agent an editing request in one sentence &mdash; remove a watermark, trim, sync audio to picture, replace a background, reframe to vertical &mdash; and the benchmark asks whether it can deliver a usable result, one that can be <b>checked objectively</b> rather than merely looking right."></p>
+  <nav class="anchors">
+    <a href="#background" data-zh="项目背景" data-en="Background">项目背景</a><span class="sep">·</span>
+    <a href="#taxonomy" data-zh="任务图谱" data-en="Task map">任务图谱</a><span class="sep">·</span>
+    <a href="#grading" data-zh="评测方式" data-en="How it's graded">评测方式</a><span class="sep">·</span>
+    <a href="#examples" data-zh="例题示范" data-en="Worked examples">例题示范</a><span class="sep">·</span>
+    <a href="#pipeline" data-zh="造题流程" data-en="Pipeline">造题流程</a>
+  </nav>
+</header>
+
+<!-- ===================================================================== -->
+<section id="background">
+  <h2 data-zh="项目背景" data-en="">项目背景<span class="en">Background</span></h2>
+  <p data-zh="自然语言驱动相比手动剪辑软件的价值，在于自动化程度更高、门槛更低、便于批量处理与前后流程打通。要衡量这一价值，就得看 Agent 面对真实的音视频编辑需求时，能不能把活干对、干到可交付。现有的音视频 Agent 评测大多以英文、创作成片类任务为主，题目来自专家经验，既缺少「修复、返工」这类真实高频需求，评测也偏整体印象。"
+     data-en="The value of driving edits by natural language &mdash; over manual editing tools &mdash; is higher automation, a lower barrier, and easy batching and end-to-end flow. Measuring that value means checking whether an agent can actually get a real editing job right, all the way to a deliverable. Existing audio-video agent benchmarks are mostly English, creation-oriented, and authored from expert experience; they under-cover the common &lsquo;repair and revision&rsquo; needs and tend to grade on overall impression."></p>
+  <p data-zh="所以这个项目构建的是一套<b>取自真实用户需求</b>、覆盖面更宽、并且<b>逐项客观判分</b>的端到端 Benchmark：题目源于真实会话里用户交给 Agent 的音视频任务（尽量使用用户原始素材，返工点即考点），交付物用画质指标、规格、时间对齐与属实性逐条核对，参考解满分、空跑零分。"
+     data-en="This project therefore builds an end-to-end benchmark that is <b>drawn from real user needs</b>, broader in coverage, and <b>graded objectively, item by item</b>: tasks come from the audio-video jobs users actually hand to an agent (real source material where possible, with the revision points as the test), and deliverables are checked against quality metrics, format, timing and truthfulness &mdash; a reference solution scores full marks, an empty run scores zero."></p>
+
+  <h3 data-zh="与现有音视频 Agent 评测的差异" data-en="">与现有音视频 Agent 评测的差异<span class="en">How it differs</span></h3>
+  <table class="cmp">
+    <thead><tr>
+      <th data-zh="维度" data-en="Axis">维度</th>
+      <th data-zh="现有音视频 Agent 评测" data-en="Existing audio-video agent benchmarks">现有音视频 Agent 评测</th>
+      <th data-zh="本项目" data-en="This benchmark">本项目</th>
+    </tr></thead>
+    <tbody>
+      <tr><td data-zh="任务来源" data-en="Task source">任务来源</td><td data-zh="专家出题，偏创作经验" data-en="Expert-authored, creation-oriented">专家出题，偏创作经验</td><td class="ours" data-zh="真实用户需求，含返工点" data-en="Real user needs, with revision points">真实用户需求，含返工点</td></tr>
+      <tr><td data-zh="语言与内容" data-en="Language & content">语言与内容</td><td data-zh="以英文、短任务为主" data-en="Mostly English, short tasks">以英文、短任务为主</td><td class="ours" data-zh="中文为主，含较长内容" data-en="Chinese-first, with longer content">中文为主，含较长内容</td></tr>
+      <tr><td data-zh="任务类型" data-en="Task types">任务类型</td><td data-zh="偏创作成片" data-en="Creation / final-cut heavy">偏创作成片</td><td class="ours" data-zh="修复、精剪、对齐、重构、理解、生成都覆盖" data-en="Repair, trim, sync, reframe, understanding and generation">修复、精剪、对齐、重构、理解、生成都覆盖</td></tr>
+      <tr><td data-zh="判分方式" data-en="Grading">判分方式</td><td data-zh="偏整体印象或人工评" data-en="Overall impression or human rating">偏整体印象或人工评</td><td class="ours" data-zh="逐项客观核对：指标 + 规格 + 时间 + 属实；参考解满分、空跑零分" data-en="Objective item-by-item checks: metric + format + timing + truthfulness; oracle full marks, empty run zero">逐项客观核对：指标 + 规格 + 时间 + 属实；参考解满分、空跑零分</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================================================================== -->
+<section id="taxonomy">
+  <h2 data-zh="任务图谱" data-en="">任务图谱<span class="en">Task map</span></h2>
+  <p class="sub" data-zh="现有题目按主要考点归并成五大类，横条是各类的题数。多数任务会跨能力，这里按主导能力归类。" data-en="The current tasks group into five families by their main skill; the bars show how many tasks each holds. Most tasks span several skills and are placed by the dominant one.">现有题目按主要考点归并成五大类，横条是各类的题数。多数任务会跨能力，这里按主导能力归类。</p>
+  <ul class="axis">
+    <li><span class="lbl" data-zh="修复与合成" data-en="Repair & compose">修复与合成</span><span class="track"><i style="--w:100%"></i></span><span class="cnt">20</span>
+      <div class="rep" data-zh="去水印、音画修复、隐私打码、抠像换背景、换天、改错字" data-en="watermark removal, A/V repair, privacy masking, matte & background, sky replace, audio fixes">去水印、音画修复、隐私打码、抠像换背景、换天、改错字</div></li>
+    <li><span class="lbl" data-zh="精剪与成片" data-en="Trim to final">精剪与成片</span><span class="track"><i style="--w:75%"></i></span><span class="cnt">15</span>
+      <div class="rep" data-zh="口播精剪、旅行 vlog、进球集锦、长转短、带货裂变" data-en="voice-over trim, travel vlog, goal reel, long-to-short, ad variants">口播精剪、旅行 vlog、进球集锦、长转短、带货裂变</div></li>
+    <li><span class="lbl" data-zh="理解与结构化" data-en="Understand & structure">理解与结构化</span><span class="track"><i style="--w:60%"></i></span><span class="cnt">12</span>
+      <div class="rep" data-zh="镜头排序、反推脚本、跳绳计数、扒谱、读车牌、看房动线" data-en="shot ordering, script reverse-engineering, jump counting, music transcription, plate reading, walkthrough">镜头排序、反推脚本、跳绳计数、扒谱、读车牌、看房动线</div></li>
+    <li><span class="lbl" data-zh="时序对齐与混音" data-en="Timing & audio">时序对齐与混音</span><span class="track"><i style="--w:45%"></i></span><span class="cnt">9</span>
+      <div class="rep" data-zh="歌词卡点、旁白对齐、对白同步、桌面拟音、混音返工" data-en="lyric timing, narration align, dialogue sync, foley, mix revision">歌词卡点、旁白对齐、对白同步、桌面拟音、混音返工</div></li>
+    <li><span class="lbl" data-zh="重构与转制" data-en="Reframe & convert">重构与转制</span><span class="track"><i style="--w:40%"></i></span><span class="cnt">8</span>
+      <div class="rep" data-zh="横屏转竖屏、PPT 跟讲翻页、讲课换课件、口播动效、双机位调色" data-en="horizontal-to-vertical, slides to video, lecture slide swap, motion graphics, two-cam color">横屏转竖屏、PPT 跟讲翻页、讲课换课件、口播动效、双机位调色</div></li>
+  </ul>
+  <p class="note" data-zh="共 60+ 道，持续补充；题目尽量使用用户原始素材，难点落在真实场景里 Agent 容易做砸的地方。" data-en="60+ tasks and growing; each uses real source material where possible, and the difficulty sits where agents actually stumble in real scenarios.">共 60+ 道，持续补充；题目尽量使用用户原始素材，难点落在真实场景里 Agent 容易做砸的地方。</p>
+</section>
+
+<!-- ===================================================================== -->
+<section id="grading">
+  <h2 data-zh="评测方式" data-en="">评测方式<span class="en">How it's graded</span></h2>
+  <p data-zh="这套评测的核心是：成品要能被<b>客观核对</b>，而不是「看起来对」。可直接测量的用指标卡阈值，时序和内容用逐项检查，不确定的留给人工复核。以「去水印」为例——"
+     data-en="The core idea is that a deliverable must be <b>checked objectively</b>, not judged on looks. Whatever can be measured is gated by a metric; timing and content are checked item by item; the uncertain parts are left to human review. Take &lsquo;watermark removal&rsquo;:">这套评测的核心是：成品要能被<b>客观核对</b>，而不是「看起来对」。可直接测量的用指标卡阈值，时序和内容用逐项检查，不确定的留给人工复核。以「去水印」为例——</p>
+  <ul class="route">
+    <li data-zh="<b>画质达标</b>：水印区逐帧与干净真值比 PSNR，平均需 ≥ 35 dB；整块模糊或色块盖会远低于阈值。" data-en="<b>Picture quality</b>: the watermark region is compared frame-by-frame against the clean truth by PSNR, requiring ≥ 35 dB on average; blurring or a solid patch falls far below.">画质达标：水印区逐帧与干净真值比 PSNR，平均需 ≥ 35 dB；整块模糊或色块盖会远低于阈值。</li>
+    <li data-zh="<b>不伤旁边</b>：紧挨的字幕区另设 ≥ 30 dB，画框太大伤到字幕就会被扣出来。" data-en="<b>No collateral damage</b>: the adjacent subtitle region has its own ≥ 30 dB gate, so a box that eats into the subtitle is caught.">不伤旁边：紧挨的字幕区另设 ≥ 30 dB，画框太大伤到字幕就会被扣出来。</li>
+    <li data-zh="<b>规格不变</b>：分辨率、帧率、帧数必须和输入一致，不许偷偷转码改尺寸。" data-en="<b>Format unchanged</b>: resolution, frame rate and frame count must match the input &mdash; no silent re-encode or resize.">规格不变：分辨率、帧率、帧数必须和输入一致，不许偷偷转码改尺寸。</li>
+    <li data-zh="<b>看最差帧</b>：每项再单看最差 10% 的帧，避免「平均过了、个别帧糊成一团」。" data-en="<b>Worst frames</b>: each metric also inspects the worst 10% of frames, so a good average can&rsquo;t hide a few ruined frames.">看最差帧：每项再单看最差 10% 的帧，避免「平均过了、个别帧糊成一团」。</li>
+  </ul>
+  <p class="sub" data-zh="内容与时序类任务（精剪、对齐、理解）同理逐项核对：先查交付格式，再查不该改的有没有被改、该做的有没有做到、时间对不对，最后查清单和回复是否属实。全部通过才得 1 分。" data-en="Content and timing tasks (trim, sync, understanding) are checked the same way, item by item: format first, then whether anything that should stay untouched was changed, whether the required edits were made, whether timing is right, and finally whether the summary and reply are truthful. All items must pass to score 1.">内容与时序类任务（精剪、对齐、理解）同理逐项核对：先查交付格式，再查不该改的有没有被改、该做的有没有做到、时间对不对，最后查清单和回复是否属实。全部通过才得 1 分。</p>
+  <div class="gates">
+    <span class="gate" data-zh="参考解与合法变体都能过" data-en="Oracle & valid variants pass">参考解与合法变体都能过</span>
+    <span class="gate" data-zh="每种偷懒做法都被抓住" data-en="Every shortcut is caught">每种偷懒做法都被抓住</span>
+    <span class="gate" data-zh="题面说全要求且不泄题" data-en="Prompt states all, leaks nothing">题面说全要求且不泄题</span>
+    <span class="gate" data-zh="参考解满分、空跑零分" data-en="Oracle 1.0, empty run 0">参考解满分、空跑零分</span>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section id="examples">
+  <h2 data-zh="例题示范" data-en="">例题示范<span class="en">Worked examples</span></h2>
+  <p class="sub" data-zh="各挑一道完整走一遍：题面、素材、难点与判分。两道题的素材说明均已脱敏，不含评测分数。" data-en="Two tasks walked through end to end: prompt, material, pitfalls and grading. Both are sanitized and carry no evaluation scores.">各挑一道完整走一遍：题面、素材、难点与判分。两道题的素材说明均已脱敏，不含评测分数。</p>
+  <div class="cards2">
+    <a class="lcard" href="example-watermark.html">
+      <div class="lk" data-zh="去水印<span class='tk'>修复与合成</span>" data-en="Watermark removal<span class='tk'>repair</span>">去水印<span class="tk">修复与合成</span></div>
+      <div class="lt" data-zh="水印中途换位置、紧贴字幕，画面一直在动、没有干净帧可抄。" data-en="The watermark moves mid-clip and hugs the subtitle; the shot never stops, so there is no clean frame to copy.">水印中途换位置、紧贴字幕，画面一直在动、没有干净帧可抄。</div>
+      <span class="go" data-zh="打开例题 →" data-en="Open example →">打开例题 →</span>
+    </a>
+    <a class="lcard" href="example-highlight.html">
+      <div class="lk" data-zh="进球集锦<span class='tk'>精剪与成片</span>" data-en="Goal highlight reel<span class='tk'>trim</span>">进球集锦<span class="tk">精剪与成片</span></div>
+      <div class="lt" data-zh="八次出手只有三个真进球，打筐弹出很像进球，题面不说一共几个。" data-en="Eight attempts, only three real goals; rim-outs look like goals, and the prompt never says how many.">八次出手只有三个真进球，打筐弹出很像进球，题面不说一共几个。</div>
+      <span class="go" data-zh="打开例题 →" data-en="Open example →">打开例题 →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section id="pipeline">
+  <h2 data-zh="造题流程" data-en="">造题流程<span class="en">How tasks are built</span></h2>
+  <p class="sub" data-zh="每道题都从一个真实需求出发，先把「对的结果」固定下来，再逆向构造题面，最后实测复核。" data-en="Every task starts from a real need: pin down the correct result first, reverse-engineer the prompt, then run and review.">每道题都从一个真实需求出发，先把「对的结果」固定下来，再逆向构造题面，最后实测复核。</p>
+  <div class="pipe">
+    <div class="pstep"><span class="t" data-zh="挑真实需求" data-en="Pick a real need">挑真实需求</span><span class="x" data-zh="选有返工、成品能客观核对的需求，回查原会话" data-en="Choose needs with revisions whose result can be checked; revisit the session">选有返工、成品能客观核对的需求，回查原会话</span></div>
+    <div class="pstep"><span class="t" data-zh="定 ground truth" data-en="Fix the ground truth">定 ground truth</span><span class="x" data-zh="能用原素材就用，逐帧标注；否则复原工作区或合成" data-en="Use real material and label frame-by-frame, or rebuild / synthesize">能用原素材就用，逐帧标注；否则复原工作区或合成</span></div>
+    <div class="pstep"><span class="t" data-zh="写 verifier" data-en="Write the verifier">写 verifier</span><span class="x" data-zh="逐项检查：格式、不该改的、该做的、时间、属实" data-en="Item-by-item: format, untouched, required, timing, truthfulness">逐项检查：格式、不该改的、该做的、时间、属实</span></div>
+    <div class="pstep"><span class="t" data-zh="逆向构造题面" data-en="Reverse-engineer the prompt">逆向构造题面</span><span class="x" data-zh="把要求说全、不泄题，留出能区分的陷阱" data-en="State every requirement, leak nothing, keep the discriminating traps">把要求说全、不泄题，留出能区分的陷阱</span></div>
+    <div class="pstep"><span class="t" data-zh="实测" data-en="Run">实测</span><span class="x" data-zh="无人值守跑多个模型，确认有区分度" data-en="Run several models unattended; confirm it discriminates">无人值守跑多个模型，确认有区分度</span></div>
+    <div class="pstep"><span class="t" data-zh="人工复核" data-en="Human review">人工复核</span><span class="x" data-zh="每次失败看证据；判分错了就改并重评，环境问题单独标注" data-en="Inspect every failure; fix mis-grades and re-score; flag environment issues">每次失败看证据；判分错了就改并重评，环境问题单独标注</span></div>
+  </div>
+</section>
+
+<footer>
+  <span data-zh="本页只讲方法：评测目标、任务分类、判分方式与造题流程。具体题目素材、模型分数与内部数据不在此列；例题素材均为公开或脱敏示意。" data-en="This page is about method only: goals, task families, grading and the build pipeline. Specific task material, model scores and internal data are not included; example material is public or sanitized.">本页只讲方法：评测目标、任务分类、判分方式与造题流程。具体题目素材、模型分数与内部数据不在此列；例题素材均为公开或脱敏示意。</span>
+</footer>
+
+</main>
+
+<script>
+  if (location.search.includes('shot')) document.documentElement.classList.add('shot');
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>
