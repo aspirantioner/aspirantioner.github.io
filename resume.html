@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李金峰 Jinfeng Li · 简历 / Résumé</title>
+<style>
+:root{ --ink:#1a1a1a; --muted:#555; --rule:#222; --accent:#8a2b1f; --link:#176a9d; }
+*{ box-sizing:border-box; }
+html{ background:#e9e9e6; }
+body{ margin:0; color:var(--ink); line-height:1.4;
+  font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,serif;
+  font-size:12.6px; }
+.sheet{ max-width:820px; margin:18px auto; background:#fff; padding:30px 46px 34px;
+  box-shadow:0 6px 28px -10px rgba(0,0,0,.28); }
+a{ color:var(--link); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+
+/* ---- lang switch ---- */
+.switch{ max-width:820px; margin:8px auto -6px; text-align:right; }
+.switch button{ font:inherit; font-size:12.5px; cursor:pointer; border:1px solid #bbb; background:#fff;
+  border-radius:6px; padding:3px 11px; color:var(--link); }
+
+/* ---- header ---- */
+.name{ text-align:center; font-size:27px; font-weight:700; letter-spacing:.02em; margin:0 0 5px;
+  font-variant:small-caps; }
+.name .zh{ font-variant:normal; }
+.affil{ text-align:center; font-weight:700; font-size:13.5px; margin:0 0 3px; }
+.affil span{ margin:0 .5em; color:#333; }
+.contact{ text-align:center; font-size:12.8px; color:var(--muted); margin:0 0 4px; }
+.contact span{ margin:0 .45em; }
+
+/* ---- sections ---- */
+h2{ font-size:14.5px; font-weight:700; letter-spacing:.06em; font-variant:small-caps;
+  margin:11px 0 4px; padding-bottom:2px; border-bottom:1px solid var(--rule);
+  break-after:avoid; page-break-after:avoid; }
+p{ margin:3px 0; }
+.lead{ margin:4px 0; }
+ul{ margin:3px 0; padding-left:19px; }
+li{ margin:2px 0; break-inside:avoid; }
+b, strong{ font-weight:700; }
+
+/* row with right-aligned date */
+.row{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; margin-top:5px; break-inside:avoid; }
+.row .l{ flex:1 1 auto; }
+.row .d{ flex:0 0 auto; color:#333; font-size:12.8px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.where{ font-weight:700; }
+.sub{ color:var(--muted); }
+.desc{ margin:1px 0 0; font-size:13px; color:#2a2a2a; }
+.proj b{ color:#111; }
+.tag{ color:var(--accent); font-weight:700; }
+.eq{ color:var(--muted); font-size:12.5px; }
+
+@media (max-width:620px){ .sheet{ padding:26px 20px; } .row{ flex-direction:column; gap:0; } }
+@media print{
+  html,body{ background:#fff; }
+  .switch{ display:none; }
+  .sheet{ box-shadow:none; margin:0; max-width:none; padding:0 6mm; }
+  @page{ size:A4; margin:11mm 11mm; }
+  a{ color:var(--ink); }
+}
+</style>
+</head>
+<body>
+
+<div class="switch"><button id="lang" type="button">EN</button></div>
+
+<div class="sheet">
+
+<div class="name" data-zh="<span class='zh'>李金峰</span> Jinfeng Li" data-en="Jinfeng Li <span class='zh'>李金峰</span>"><span class="zh">李金峰</span> Jinfeng Li</div>
+<div class="affil" data-zh="腾讯混元 <span>·</span> 北京大学 <span>·</span> 电子科技大学" data-en="Tencent Hunyuan <span>·</span> Peking University <span>·</span> UESTC">腾讯混元 <span>·</span> 北京大学 <span>·</span> 电子科技大学</div>
+<div class="contact">
+  <span>email: <a href="mailto:759435690@qq.com">759435690@qq.com</a></span><span>·</span>
+  <span>GitHub: <a href="https://github.com/aspirantioner">aspirantioner</a></span><span>·</span>
+  <span><a href="https://aspirantioner.github.io" data-zh="个人主页" data-en="Homepage">个人主页</a></span>
+</div>
+
+<!-- 教育 -->
+<h2 data-zh="教育" data-en="Education">教育</h2>
+<div class="row"><div class="l"><span class="where" data-zh="北京大学深圳研究生院" data-en="Peking University, Shenzhen Graduate School">北京大学深圳研究生院</span><span data-zh="，信息与工程学院 · 硕士在读" data-en=", School of Information Engineering · M.S.">，信息与工程学院 · 硕士在读</span></div><div class="d">2025.09–2028.06</div></div>
+<div class="row"><div class="l"><span class="where" data-zh="电子科技大学" data-en="University of Electronic Science and Technology of China">电子科技大学</span><span data-zh="，信息与软件工程学院 · 本科" data-en=", School of Information and Software Engineering · B.S.">，信息与软件工程学院 · 本科</span></div><div class="d">2021.09–2025.06</div></div>
+
+<!-- 简介 -->
+<h2 data-zh="个人简介" data-en="Profile">个人简介</h2>
+<p class="lead" data-zh="北京大学深圳研究生院信息与工程学院二年级硕士，2025 年本科毕业于电子科技大学。目前在<b>腾讯混元基础模型部门</b>从事大模型评测，负责评测基础设施建设、垂类领域评测集构建与质量把控。研究兴趣集中在<b>奖励模型</b>与 <b>Agent</b> 方向。"
+   data-en="Second-year master&rsquo;s student at the School of Information Engineering, Peking University Shenzhen Graduate School; B.S. from UESTC in 2025. I work on large-model evaluation in the <b>Hunyuan foundation model department at Tencent</b>, responsible for evaluation infrastructure, domain-specific evaluation sets and quality control. My research interests center on <b>reward models</b> and <b>agents</b>.">北京大学深圳研究生院信息与工程学院二年级硕士，2025 年本科毕业于电子科技大学。目前在<b>腾讯混元基础模型部门</b>从事大模型评测，负责评测基础设施建设、垂类领域评测集构建与质量把控。研究兴趣集中在<b>奖励模型</b>与 <b>Agent</b> 方向。</p>
+
+<!-- 研究与项目 -->
+<h2 data-zh="研究与项目" data-en="Research & Projects">研究与项目</h2>
+<p class="desc" style="font-weight:700;color:#111" data-zh="评测基础设施" data-en="Evaluation infrastructure">评测基础设施</p>
+<ul>
+  <li class="proj" data-zh="<b>cctask-qa-platform</b>：面向 harbor task 评测题目的质检与运行平台，覆盖格式校验、静态质检、运行、验证到轨迹分析的完整流程。" data-en="<b>cctask-qa-platform</b>: a review-and-run platform for harbor-task evaluation items, spanning format validation, static review, execution, verification and trajectory analysis."></li>
+  <li class="proj" data-zh="<b>bench-qc</b>：轻量的静态质检工具，为每道题生成质检卡；全程不运行被测模型，仅由质检模型读题、题目自带评分器对参考解与构造答案打分。" data-en="<b>bench-qc</b>: a lightweight static review tool that prints one review card per task; the model under test is never run — the reviewing model only reads the task and its own grader scores the reference and constructed answers."></li>
+</ul>
+<p class="desc" style="font-weight:700;color:#111" data-zh="垂类评测集构建" data-en="Domain-specific evaluation sets">垂类评测集构建</p>
+<ul>
+  <li class="proj" data-zh="<b>DiverseCC</b>：取材于真实办公场景中各专业方向的任务（前后端、UI 与游戏设计、客户端、模型训练等），用于 coding 方向模型能力的评估与训练，并补齐各类任务的运行与验证环境。" data-en="<b>DiverseCC</b>: tasks drawn from real work across specialities (front/back-end, UI and game design, client, model training), used to evaluate and train coding ability, with per-task run-time and verification environments."></li>
+  <li class="proj" data-zh="<b>跨源多文件检索（cross-source multi-file search）</b>：证据分散在代码仓库、文档、邮件与聊天记录中，答案需交叉核对多份材料方能确定。" data-en="<b>Cross-source multi-file search</b>: evidence spread across a repository, documents, mail and chat; the answer settles only by cross-checking several sources."></li>
+  <li class="proj" data-zh="<b>音视频编辑任务评测</b>：面向自然语言驱动的音视频编辑 Agent，题目取自真实用户需求，用画质指标、规格、时间对齐与属实性逐项客观判分。" data-en="<b>Audio-video editing evaluation</b>: for natural-language-driven editing agents; tasks from real user needs, graded item by item against quality metrics, format, timing and truthfulness."></li>
+</ul>
+
+<!-- 实习经历 -->
+<h2 data-zh="实习经历" data-en="Internship Experience">实习经历</h2>
+<div class="row"><div class="l"><span class="where" data-zh="腾讯 · 混元基础模型部门" data-en="Tencent · Hunyuan Foundation Model Dept.">腾讯 · 混元基础模型部门</span> <span class="sub" data-zh="大模型评测" data-en="Large-model evaluation">大模型评测</span></div><div class="d">2026.09–<span data-zh="至今" data-en="Present">至今</span></div></div>
+<p class="desc" data-zh="负责评测基础设施建设、垂类领域评测集构建与质量把控（见上）。" data-en="Build evaluation infrastructure and domain-specific evaluation sets, and run quality control (see above).">负责评测基础设施建设、垂类领域评测集构建与质量把控（见上）。</p>
+<div class="row"><div class="l"><span class="where" data-zh="腾讯 · 天美 L1 工作室 · 王者荣耀服务器开发组" data-en="Tencent · TiMi L1 Studio · Honor of Kings Server Team">腾讯 · 天美 L1 工作室 · 王者荣耀服务器开发组</span> <span class="sub" data-zh="服务器开发" data-en="Server development">服务器开发</span></div><div class="d">2024.09–2025.03</div></div>
+<p class="desc" data-zh="参与《王者荣耀》服务器端功能开发。" data-en="Contributed to server-side feature development for Honor of Kings.">参与《王者荣耀》服务器端功能开发。</p>
+<div class="row"><div class="l"><span class="where" data-zh="剪映 · 音视频部门" data-en="CapCut · Audio and Video">剪映 · 音视频部门</span> <span class="sub" data-zh="编解码与剪辑处理" data-en="Codecs & editing">编解码与剪辑处理</span></div><div class="d">2024.02–2024.07</div></div>
+<p class="desc" data-zh="从事音视频编解码、视频与图像的剪辑处理。" data-en="Worked on audio-video codecs and video/image editing.">从事音视频编解码、视频与图像的剪辑处理。</p>
+
+<!-- 论文 -->
+<h2 data-zh="论文" data-en="Publications">论文</h2>
+<p class="eq" data-zh="（* 表示共同第一作者）" data-en="(* denotes equal contribution)">（* 表示共同第一作者）</p>
+<ul>
+  <li><i>BurstGraph: Finding Bursts in Graph Streams.</i><br>Han Wang, Zhongxian Liang, <b>Jinfeng Li</b>, Qilong Shi, Wenjun Li, Changfu Xu, Hui Li, Weizhe Zhang.</li>
+  <li><i>HeavyGraph: Jointly Detecting Heavy Nodes and Key Edges in Graph Streams.</i><br>Han Wang*, <b>Jinfeng Li*</b>, Yisen Hong, Qilong Shi, Zhongxian Liang, Wenjun Li.</li>
+</ul>
+
+<!-- 开源 -->
+<h2 data-zh="开源项目" data-en="Open-source Projects">开源项目</h2>
+<ul>
+  <li class="proj" data-zh="<b><a href=&quot;https://github.com/aspirantioner/tinyrpc&quot;>tinyrpc</a></b>：早先用 C 写过一个小型 muduo 网络库（<a href=&quot;https://github.com/aspirantioner/NET&quot;>NET</a>），由此有了一段服务器开发实习；掌握 RPC 后，这是我第一个做出核心贡献、也是 star 最高的开源项目。" data-en="<b><a href=&quot;https://github.com/aspirantioner/tinyrpc&quot;>tinyrpc</a></b>: after writing a small muduo-style network library in C (<a href=&quot;https://github.com/aspirantioner/NET&quot;>NET</a>) that led to a server-development internship, this became the first open-source project I made core contributions to, and my most-starred repo."></li>
+  <li class="proj" data-zh="<b><a href=&quot;https://github.com/aspirantioner/H264-Encoder&quot;>H264-Encoder</a></b>：剪映的多媒体开发经历让我对视频编解码产生兴趣，实现了一个支持 I、P 帧编码的简单 H.264 编码器。" data-en="<b><a href=&quot;https://github.com/aspirantioner/H264-Encoder&quot;>H264-Encoder</a></b>: my multimedia work at CapCut sparked an interest in video coding; a small H.264 encoder supporting I- and P-frame coding."></li>
+</ul>
+
+<!-- 技能 -->
+<h2 data-zh="技能" data-en="Skills">技能</h2>
+<ul>
+  <li data-zh="<b>编程语言</b>：C / C++、Python。" data-en="<b>Programming</b>: C / C++, Python."></li>
+  <li data-zh="<b>大模型评测</b>：评测基础设施、静态质检、垂类评测集构建、轨迹分析；熟悉奖励模型与 Agent 评测。" data-en="<b>LLM evaluation</b>: evaluation infrastructure, static review, domain-specific benchmark construction, trajectory analysis; familiar with reward-model and agent evaluation."></li>
+  <li data-zh="<b>系统与网络</b>：服务器开发、RPC、socket 网络编程。" data-en="<b>Systems & networking</b>: server development, RPC, socket programming."></li>
+  <li data-zh="<b>多媒体</b>：视频编解码（H.264）、音视频剪辑处理。" data-en="<b>Multimedia</b>: video coding (H.264), audio-video editing."></li>
+</ul>
+
+</div>
+
+<script>
+(function(){
+  function apply(lang){
+    document.documentElement.lang = lang==='zh'?'zh-CN':'en';
+    for(const el of document.querySelectorAll('[data-zh]')) el.innerHTML = lang==='zh'?el.dataset.zh:el.dataset.en;
+    document.getElementById('lang').textContent = lang==='zh'?'EN':'中文';
+    try{ localStorage.setItem('resume-lang', lang); }catch(e){}
+  }
+  let lang='zh'; try{ lang=localStorage.getItem('resume-lang')||'zh'; }catch(e){}
+  apply(lang);
+  document.getElementById('lang').onclick=()=>apply(document.documentElement.lang==='zh-CN'?'en':'zh');
+})();
+</script>
+</body>
+</html>
