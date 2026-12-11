@@ -104,6 +104,8 @@ section > h3:first-of-type { margin-top: .6em; }
 .where { font-size: 17px; font-weight: 700; }
 .meta { color: var(--ink-2); }
 .meta em { color: var(--ink-2); }
+.authors { margin-top: .15em; line-height: 1.5; }
+.authors .gap { color: var(--note); }
 .notice { color: var(--note); font-size: 14px; margin: .4em 0 0; text-align: left; }
 
 footer { margin-top: 34px; color: var(--ink-2); font-size: 13px; }
