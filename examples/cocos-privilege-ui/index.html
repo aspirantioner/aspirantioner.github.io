@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Cocos Creator 游戏 UI 还原评测：从一张设计图和27张切图出发，通过 MCP 搭建可编辑场景。题目、24项验收规则与真实作答结果展示。">
+  <title>浓墨重彩 · Cocos 通行证 UI 还原｜题目展示</title>
+  <style>
+    :root{--paper:#eef1ea;--card:#fbfcf8;--ink:#162b25;--muted:#5b6c62;--line:#cbd5cc;--green:#0f6b5a;--green-soft:#e3eee6;--rust:#a74420;--rust-soft:#f8e9df;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,serif;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:30px}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.8 var(--sans);background-image:linear-gradient(90deg,#0f6b5a07 1px,transparent 1px),linear-gradient(#0f6b5a07 1px,transparent 1px),radial-gradient(ellipse at 95% 0,#c2541f15,transparent 45%);background-size:28px 28px,28px 28px,100% 1400px}
+    button,a,summary{-webkit-tap-highlight-color:transparent}
+    button{font:inherit;cursor:pointer}
+    a{color:var(--green);text-underline-offset:4px}
+    a:hover{color:var(--rust)}
+    :focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+    h1,h2,h3,h4,p,figure{margin:0}
+    h1,h2,h3{font-family:var(--serif)}
+    p+p{margin-top:12px}
+    code{font: .86em/1.65 var(--mono);overflow-wrap:anywhere;background:#163b2709;padding:2px 5px;border-radius:3px}
+    button code{background:none;padding:0}
+    .wrap{max-width:1216px;margin:auto;padding:0 36px}
+    .masthead{display:flex;justify-content:space-between;gap:20px;padding:25px 0 18px;border-bottom:1px solid var(--line);font:11px/1.6 var(--mono);letter-spacing:.12em;color:var(--muted)}
+    .brand{color:var(--green);font-weight:700;display:flex;align-items:center;gap:10px}
+    .brand-mark{width:16px;height:16px;display:inline-block;border:1.5px solid var(--green);box-shadow:inset 0 0 0 4px var(--paper);background:var(--green);transform:rotate(-8deg)}
+    .hero{padding:36px 0 30px;border-bottom:3px double var(--ink)}
+    .eyebrow{font:600 11px/1.5 var(--mono);letter-spacing:.15em;color:var(--rust);text-transform:uppercase}
+    .hero-top{display:flex;justify-content:space-between;align-items:center;gap:24px}
+    h1{font-size:clamp(29px,3.7vw,43px);line-height:1.35;letter-spacing:.025em;margin:10px 0 14px}
+    .lede{font-size:16px;color:var(--muted);max-width:760px}
+    .seal{flex:none;width:82px;height:82px;border:1px solid var(--green);border-radius:50%;display:grid;place-content:center;text-align:center;outline:1px solid var(--line);outline-offset:5px;transform:rotate(8deg);color:var(--green);font:11px/1.6 var(--mono)}
+    .seal strong{font-size:25px;letter-spacing:-.06em}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+    .tag,.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:30px;font-size:11px;line-height:1.6;background:var(--card);white-space:nowrap}
+    .tag.accent{color:var(--green);border-color:#9ebbae;background:var(--green-soft)}
+    .tag.rust{color:var(--rust);border-color:#d9b29b;background:var(--rust-soft)}
+    .layout{display:grid;grid-template-columns:164px minmax(0,1fr);gap:36px;padding-top:32px;align-items:start}
+    .sidebar{position:sticky;top:28px;padding-bottom:24px}
+    .nav-label{font:11px var(--mono);color:var(--muted);letter-spacing:.13em;margin-bottom:15px}
+    .toc{display:flex;flex-direction:column;gap:5px}
+    .toc a{display:flex;gap:12px;align-items:center;text-decoration:none;padding:9px 12px;font-size:13px;border-left:2px solid transparent;color:var(--muted);transition:background .15s,color .15s}
+    .toc a span{font:10px var(--mono);opacity:.7}
+    .toc a:hover{background:#0f6b5a07;color:var(--green)}
+    .toc a[aria-current="location"]{border-left-color:var(--green);background:var(--green-soft);color:var(--green);font-weight:600}
+    .side-note{margin-top:28px;padding:16px 12px 0;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.9}
+    .side-note strong{color:var(--ink);display:block;font-weight:500}
+    .section{margin-bottom:50px;scroll-margin-top:26px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:23px}
+    .section-head h2{font-size:25px;line-height:1.4;display:flex;align-items:center;gap:12px}
+    .section-number{font:12px var(--mono);color:var(--rust)}
+    .section-en{font:10px var(--mono);letter-spacing:.1em;color:var(--muted)}
+    .intro{font-size:14px;color:var(--muted);margin-bottom:22px}
+    .overview{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:25px;align-items:start}
+    .subheading{font-size:18px;margin:0 0 12px}
+    .brief{font-size:14px}
+    .brief strong{color:var(--green)}
+    .keyline{margin-top:23px;padding-left:15px;border-left:2px solid var(--green)}
+    .keyline h4{font-size:13px;margin-bottom:3px}
+    .keyline p{font-size:12px;color:var(--muted)}
+    .delivery{margin-top:23px;padding:14px 15px;background:var(--ink);color:var(--paper);border-radius:5px}
+    .delivery-label{display:flex;align-items:center;justify-content:space-between;font-size:10px;letter-spacing:.06em;color:#c1d7cb;margin-bottom:6px}
+    .delivery code{font-size:11px;color:#f1f6ee;background:none;padding:0}
+    .copy{border:0;background:none;color:#c1d7cb;font-size:11px;padding:2px 4px}
+    .copy:hover{color:white;text-decoration:underline}
+    .reference-figure{border:1px solid var(--line);border-radius:7px;background:#e3e9df;overflow:hidden}
+    .figure-heading{display:flex;justify-content:space-between;gap:10px;padding:10px 13px;background:var(--card);border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+    .figure-heading strong{font-weight:600;color:var(--ink)}
+    .reference-stage{display:flex;justify-content:center;align-items:center;padding:18px;background-image:radial-gradient(#718e7528 .7px,transparent .7px);background-size:7px 7px}
+    .image-button{display:block;padding:0;border:0;background:transparent;cursor:zoom-in;max-width:100%;position:relative}
+    .reference-stage img{display:block;width:226px;max-width:100%;height:auto;border-radius:3px;box-shadow:0 10px 25px #162b2526}
+    .zoom-cue{position:absolute;right:8px;bottom:8px;background:#fbfcf8ed;padding:2px 8px;border-radius:3px;font:10px/1.7 var(--sans);color:var(--ink);box-shadow:0 1px 5px #0002}
+    figcaption{font-size:11px;color:var(--muted);padding:10px 13px;border-top:1px solid var(--line);background:var(--card)}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:25px 0;border:1px solid var(--line);border-radius:6px;background:var(--card);overflow:hidden}
+    .metric{padding:17px 16px;border-right:1px solid var(--line)}
+    .metric:last-child{border:0}
+    .metric strong{display:block;font:700 25px/1.3 var(--serif)}
+    .metric strong small{font:12px var(--sans);margin-left:4px;color:var(--muted)}
+    .metric span{font-size:11px;color:var(--muted)}
+    details{border:1px solid var(--line);border-radius:6px;background:var(--card)}
+    summary{cursor:pointer;padding:13px 17px;font-size:13px;font-weight:600}
+    summary::marker{color:var(--green)}
+    summary small{font-size:11px;color:var(--muted);font-weight:400;margin-left:9px}
+    .prompt{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px;border-top:1px solid var(--line);font:12px/1.9 var(--mono);max-height:530px;overflow-y:auto;tab-size:2}
+    .constraint-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}
+    .constraint{padding:17px 19px;border:1px solid var(--line);border-radius:6px;background:#fbfcf890;font-size:12px}
+    .constraint h4{font-size:13px;margin-bottom:7px}
+    .constraint ul{padding-left:17px;margin:0;color:var(--muted)}
+    .constraint li+li{margin-top:5px}
+    .constraint.no h4{color:var(--rust)}
+    .difficulty-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+    .difficulty-card{padding:22px;border:1px solid var(--line);background:var(--card);border-radius:6px;position:relative}
+    .difficulty-card.primary{border-color:#9ab9a8;background:linear-gradient(130deg,#e5eee3,var(--card))}
+    .card-index{font:11px var(--mono);color:var(--rust);margin-bottom:12px;display:block}
+    .difficulty-card h3{font-size:17px;margin-bottom:8px}
+    .difficulty-card p{font-size:12px;color:var(--muted)}
+    .card-foot{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font:10px/1.5 var(--mono);color:var(--green)}
+    .notice{padding:13px 17px;background:var(--green-soft);border-left:3px solid var(--green);font-size:12px;margin:20px 0}
+    .notice.warning{background:var(--rust-soft);border-color:var(--rust);color:#763b27}
+    .notice strong{font-weight:600}
+    .score-rule{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card);margin-bottom:23px}
+    .score-rule>div{padding:17px;border-right:1px solid var(--line)}
+    .score-rule>div:last-child{border:0}
+    .score-rule strong{display:block;font:700 26px/1.3 var(--serif);color:var(--green);margin-bottom:5px}
+    .score-rule .zero strong{color:var(--rust)}
+    .score-rule .invalid strong{font-size:21px;color:var(--muted);line-height:1.6}
+    .score-rule p{font-size:11px;color:var(--muted)}
+    .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+    table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;white-space:nowrap}
+    caption{text-align:left;padding:12px 15px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line)}
+    th{font-weight:500;color:var(--muted);background:#e7ece3;padding:11px 13px;font-size:10px;letter-spacing:.03em}
+    td{padding:15px 13px;border-top:1px solid var(--line)}
+    td.model{font:600 12px var(--mono)}
+    .pass{color:var(--green)}
+    .fail{color:var(--rust)}
+    .score{font:700 23px var(--serif)}
+    .result-bar{display:block;width:76px;height:4px;background:#dde4d9;margin-top:6px;border-radius:3px;overflow:hidden}
+    .result-bar i{display:block;height:100%;background:var(--green)}
+    .result-bar.partial{background:#e8bda2}
+    .small-note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:10px}
+    .subsection{margin-top:29px}
+    .subsection-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+    .subsection-title h3{font-size:19px}
+    .switcher{display:flex;gap:4px;background:#e3e9df;padding:4px;border:1px solid var(--line);border-radius:6px}
+    .switcher button{border:0;background:transparent;border-radius:3px;color:var(--muted);padding:7px 12px;font:11px/1.5 var(--mono)}
+    .switcher button[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:0 2px 4px #162b2515}
+    .comparison{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .compare-figure{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card);min-width:0}
+    .compare-stage{height:430px;padding:15px;display:flex;justify-content:center;align-items:center;background:#e3e8df;background-image:radial-gradient(#718e7528 .7px,transparent .7px);background-size:7px 7px}
+    .compare-stage .image-button{height:100%;display:flex;align-items:center;justify-content:center}
+    .compare-stage img{max-height:100%;max-width:100%;width:auto;height:auto;display:block;box-shadow:0 3px 12px #162b251c}
+    .comparison .figure-heading{align-items:center;min-height:45px}
+    .comparison .figure-heading strong{font-size:11px}
+    .comparison figcaption{min-height:44px;font-family:var(--mono);font-size:10px}
+    .run-summary{display:flex;align-items:center;gap:15px;margin-top:15px;padding:14px 17px;border:1px solid var(--line);background:var(--card);border-radius:6px}
+    .run-summary .summary-score{font:700 30px/1 var(--serif);color:var(--green);flex:none;min-width:45px}
+    .run-summary.is-fail{background:var(--rust-soft);border-color:#d8b59e}
+    .run-summary.is-fail .summary-score{color:var(--rust)}
+    .run-summary h4{font-size:12px}
+    .run-summary p{font-size:11px;color:var(--muted);margin-top:3px}
+    .check-board{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+    .check-legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-bottom:16px}
+    .check-legend i{width:8px;height:8px;display:inline-block;margin-right:5px;border-radius:2px;background:var(--green);vertical-align:middle}
+    .check-legend .bad{background:var(--rust)}
+    .check-row{display:grid;grid-template-columns:88px minmax(0,1fr) 45px;align-items:center;gap:12px;margin-top:12px}
+    .check-row-label{font-size:11px}
+    .check-row-label small{display:block;font:9px/1.6 var(--mono);color:var(--muted)}
+    .check-cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+    .check-cell{padding:7px 0;background:var(--green-soft);border:1px solid #adcbb9;color:var(--green);border-radius:3px;font:10px/1.5 var(--mono);min-width:0}
+    .check-cell.is-fail{background:var(--rust-soft);border-color:#cf997d;color:var(--rust)}
+    .check-cell[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink);position:relative;z-index:1}
+    .check-count{font:11px var(--mono);text-align:right;color:var(--muted)}
+    .check-detail{padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:4px;margin-top:20px;font-size:12px;min-height:116px}
+    .check-detail .detail-meta{display:flex;gap:9px;align-items:center;margin-bottom:7px;flex-wrap:wrap;font:10px var(--mono)}
+    .check-detail p{margin:5px 0 0;color:var(--muted);font-size:11px}
+    .check-detail.is-fail{background:var(--rust-soft);border-color:#d8b59e}
+    .support-runs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+    .support-run{border:1px solid var(--line);background:#fbfcf899;border-radius:5px;padding:15px}
+    .support-run h4{font:600 12px var(--mono);display:flex;justify-content:space-between;gap:8px;margin-bottom:9px}
+    .support-run p{font-size:11px;color:var(--muted)}
+    .pipeline{list-style:none;padding:0;margin:0;counter-reset:step}
+    .pipeline li{position:relative;margin-left:16px;padding:0 0 23px 36px;border-left:1px solid #a8bfae;counter-increment:step}
+    .pipeline li:last-child{border-left-color:transparent;padding-bottom:0}
+    .pipeline li:before{content:counter(step,decimal-leading-zero);position:absolute;left:-15px;top:0;width:29px;height:29px;display:grid;place-items:center;border:1px solid #a8bfae;background:var(--paper);border-radius:50%;font:10px var(--mono);color:var(--green)}
+    .pipeline h3{font-family:var(--sans);font-size:13px;line-height:29px}
+    .pipeline p{font-size:12px;color:var(--muted);margin-top:4px}
+    .pipeline .artifact{display:inline-block;font:10px var(--mono);color:var(--green);margin-top:8px;padding:3px 7px;border:1px solid var(--line);border-radius:3px;background:var(--card)}
+    .appendix{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .appendix h3{font-size:17px;margin-bottom:12px}
+    .appendix ul{margin:0;padding-left:18px;font-size:12px;color:var(--muted)}
+    .appendix li+li{margin-top:8px}
+    .source-list{margin-top:22px}
+    .source-list .sources{padding:0 17px 16px;border-top:1px solid var(--line)}
+    .source-list p{font-size:11px;color:var(--muted);margin-top:12px}
+    .source-list code{font-size:10px}
+    footer{border-top:3px double var(--ink);display:flex;align-items:start;justify-content:space-between;gap:25px;padding:19px 0 32px;font-size:11px;color:var(--muted)}
+    footer p{max-width:740px}
+    footer a{white-space:nowrap;text-decoration:none}
+    .skip-link{position:fixed;top:-60px;left:20px;z-index:100;background:var(--ink);color:white;padding:10px 15px}
+    .skip-link:focus{top:10px}
+    dialog{border:1px solid var(--line);border-radius:8px;padding:0;width:min(780px,calc(100vw - 32px));max-height:92dvh;background:var(--card);color:var(--ink);box-shadow:0 20px 80px #0004}
+    dialog::backdrop{background:#0d201bd9;backdrop-filter:blur(5px)}
+    .dialog-head{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+    .dialog-head h2{font-family:var(--sans);font-size:13px}
+    .dialog-head button{border:1px solid var(--line);border-radius:4px;background:var(--paper);padding:4px 10px;font-size:11px}
+    .dialog-body{padding:20px;display:flex;justify-content:center;background:#dce4d8}
+    .dialog-body img{display:block;max-width:100%;height:auto}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    [hidden]{display:none!important}
+    @media(min-width:1450px){.wrap{max-width:1300px}.layout{gap:44px;grid-template-columns:176px minmax(0,1fr)}.reference-stage img{width:240px}.compare-stage{height:465px}}
+    @media(max-width:1000px){.wrap{padding:0 25px}.layout{grid-template-columns:137px minmax(0,1fr);gap:24px}.toc a{padding-left:8px;gap:8px}.overview{gap:19px}.check-row{grid-template-columns:76px minmax(0,1fr) 36px;gap:9px}.check-cells{gap:4px}.metric{padding:15px 11px}.metric strong{font-size:23px}.compare-stage{height:360px}}
+    @media(max-width:760px){html{scroll-padding-top:78px}.wrap{padding:0 20px}.masthead{padding-top:17px}.masthead>span{display:none}.hero{padding:27px 0 23px}.seal{display:none}.lede{font-size:14px}.layout{display:block;padding-top:0}.sidebar{top:0;z-index:10;margin:0 -20px 25px;padding:0 20px;background:#eef1eafa;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.nav-label,.side-note{display:none}.toc{flex-direction:row;gap:3px;overflow-x:auto;padding:8px 0}.toc a{flex:none;padding:9px 10px;border-left:0;border-bottom:2px solid transparent;font-size:12px;gap:5px}.toc a[aria-current="location"]{border-bottom-color:var(--green)}.toc a span{font-size:9px}.section{scroll-margin-top:76px;margin-bottom:38px}.section-head{margin-bottom:18px}.section-head h2{font-size:23px}.overview{grid-template-columns:1fr 1fr;gap:20px}.reference-stage{padding:14px}.reference-stage img{width:200px}.keyline{margin-top:18px}.delivery{margin-top:18px}.section-en{font-size:9px}.difficulty-card{padding:18px}.compare-stage{height:400px}.section-head{padding-top:3px}}
+    @media(max-width:520px){.wrap{padding:0 16px}.sidebar{margin-left:-16px;margin-right:-16px;padding:0 12px}.hero h1{font-size:29px}.hero .eyebrow{font-size:9px}.tags{gap:6px}.tag{font-size:10px;padding:3px 8px}.overview{grid-template-columns:1fr}.reference-stage img{width:230px}.metrics{grid-template-columns:repeat(2,1fr);margin:20px 0}.metric{padding:15px 18px}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.constraint-row,.difficulty-grid,.appendix{grid-template-columns:1fr}.difficulty-card{padding:20px}.score-rule>div{padding:13px 10px}.score-rule strong{font-size:24px}.score-rule .invalid strong{font-size:18px}.score-rule p{font-size:10px}.section-en{display:none}.comparison{gap:9px}.compare-stage{height:285px;padding:9px}.comparison .figure-heading{padding:8px;align-items:start;flex-direction:column;gap:3px;min-height:61px}.comparison .figure-heading strong{font-size:10px}.comparison .figure-heading span{font-size:10px}.comparison figcaption{font-size:9px;padding:8px;min-height:47px}.zoom-cue{font-size:9px;right:3px;bottom:3px;padding:1px 5px}.switcher{width:100%}.switcher button{flex:1;padding:7px 5px;font-size:10px}.check-board{padding:14px 12px}.check-row{grid-template-columns:1fr auto;gap:7px;margin-top:15px}.check-row-label small{display:inline;margin-left:8px}.check-cells{grid-row:2;grid-column:1/-1;gap:5px}.check-count{grid-row:1;grid-column:2}.check-cell{padding:8px 0}.support-runs{grid-template-columns:1fr}.support-run h4{justify-content:flex-start;gap:20px}.prompt{padding:15px;font-size:11px}.small-note{font-size:10px}.subsection-title{gap:11px}.run-summary{padding:13px;gap:11px}.run-summary p{font-size:10px}footer{flex-direction:column;gap:12px}.dialog-body{padding:10px}.dialog-head{padding:10px}.dialog-head h2{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+    @media print{body{background:white}.wrap{max-width:none;padding:0}.sidebar,.copy,.zoom-cue,.switcher,dialog,.skip-link{display:none!important}.layout{display:block}.hero{padding-top:20px}.section{break-inside:avoid}.compare-stage{height:370px}.masthead{padding-top:0}footer a{display:none}}
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#task">跳转到题目内容</a>
+  <div class="wrap">
+    <p class="small-note"><a href="../../#diversecc">← DiverseCC · 返回主页</a></p>
+    <div class="masthead"><div class="brand"><span class="brand-mark" aria-hidden="true"></span> DIVERSECC / GAME DEVELOPMENT</div><span>TASK PROFILE · COCOS / 001</span></div>
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">Design to editable UI · 游戏开发评测</div>
+          <h1>浓墨重彩：通行证 UI 还原</h1>
+          <p class="lede">从一张美术设计图出发，通过 MCP 操作 Cocos Creator，<br>把 27 张原始切图，搭建成一个真正可编辑的游戏界面。</p>
+        </div>
+        <div class="seal" aria-label="通过 MCP 操作编辑器"><span>EDITOR</span><strong>MCP</strong><span>REQUIRED</span></div>
+      </div>
+      <div class="tags"><span class="tag accent">Cocos Creator 3.8.6</span><span class="tag">DevCloud · macOS</span><span class="tag">当前版本 v1.2.0</span><span class="tag rust">难度 Hard</span><span class="tag">2 个模型 · 各 1 次有效作答</span></div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar" aria-label="页面目录">
+        <div class="nav-label">ON THIS PAGE</div>
+        <nav class="toc">
+          <a href="#task" aria-current="location"><span>01</span>题目设置</a>
+          <a href="#challenges"><span>02</span>难点设计</a>
+          <a href="#evaluation"><span>03</span>评测分析</a>
+          <a href="#verification"><span>04</span>验收链路</a>
+          <a href="#appendix"><span>05</span>附录与边界</a>
+        </nav>
+        <div class="side-note"><strong>不是生成一张相似图片。</strong>交付物是保存到工程中的<br>可编辑 UI 场景。<br><br>素材合规 + 24 项全通过<br><strong>ALL PASS, OR ZERO.</strong></div>
+      </aside>
+      <main>
+        <section class="section" id="task" aria-labelledby="task-title">
+          <div class="section-head"><h2 id="task-title"><span class="section-number">01</span>题目设置</h2><span class="section-en">THE ASSIGNMENT</span></div>
+          <div class="overview">
+            <div>
+              <h3 class="subheading">把设计图，变成场景。</h3>
+              <p class="brief">编辑器已经打开初始工程，素材也已导入。但<strong>没有现成的节点树，没有坐标标注，也没有切图与元素的对应表</strong>。Agent 需要理解设计、识别资源，通过编辑器工具完成搭建。</p>
+              <div class="keyline"><h4>顶部信息区</h4><p>“浓墨重彩”标题、12:34:56 倒计时、102/300 进度条及进度奖励。</p></div>
+              <div class="keyline"><h4>五行奖励列表</h4><p>等级从 5 到 1，对应道具、300 数量标牌、锁定与已领取状态。</p></div>
+              <div class="keyline"><h4>整体布局与样式</h4><p>青绿色外框、金黄色包边、紫红色内面板，保持卡片、徽章与文字的层级和对齐。</p></div>
+              <div class="delivery"><div class="delivery-label"><span>唯一目标场景 / DELIVERY</span><button class="copy" type="button" id="copy-path" hidden>复制路径</button></div><code id="delivery-path">db://assets/scenes/PassUI.scene</code><span id="copy-status" class="sr-only" role="status"></span></div>
+            </div>
+            <figure class="reference-figure">
+              <div class="figure-heading"><strong>美术参考图</strong><span>606 × 1080</span></div>
+              <div class="reference-stage"><a class="image-button" href="assets/reference.png" data-zoom data-title="美术参考图 · 606 × 1080" aria-label="放大查看美术参考图"><img src="assets/reference.png" width="606" height="1080" alt="浓墨重彩通行证设计图：青绿色金边外框，紫红面板，以及从5到1的五行奖励"><span class="zoom-cue" aria-hidden="true">查看原图 ↗</span></a></div>
+              <figcaption>只还原前景弹窗。游戏背景、顶部 HUD 和编辑器虚线选框不计分。</figcaption>
+            </figure>
+          </div>
+          <div class="metrics" aria-label="任务关键指标">
+            <div class="metric"><strong>27<small>张</small></strong><span>交付原始切图</span></div>
+            <div class="metric"><strong>5<small>行</small></strong><span>独立奖励卡片</span></div>
+            <div class="metric"><strong>24<small>项</small></strong><span>必需视觉检查</span></div>
+            <div class="metric"><strong>4<small>小时</small></strong><span>专家耗时估计，非实测</span></div>
+          </div>
+          <details id="instruction"><summary>Agent 收到的完整题面<small>原文 · 点击展开</small></summary><pre class="prompt" tabindex="0"># 任务：根据美术设计图还原游戏 UI
+
+给你一份美术交付包，请在 Cocos Creator 中把它还原出来。
+
+## 输入
+
+美术参考图：
+
+```
+/tmp/cocos/design/reference.png
+```
+
+配套切图资源已导入初始工程，位于 `db://assets/textures/ui/`。工程与本任务运行在同一台
+macOS 机器（沙箱）上：
+
+- 工程（编辑器已打开）：`/tmp/cocos/project`
+- `cocos-creator` MCP 已配置（`http://127.0.0.1:3000/mcp`），工具可直接使用
+
+参考图与各切图的对应关系需要你自己判断——可用 `assetAdvanced_asset_query`
+查看资源清单与尺寸。
+
+**注意：参考图不是工程资源，未导入 assets，不能也不应把它当作纹理引用。**
+
+## 目标
+
+在场景 `db://assets/scenes/PassUI.scene` 中还原这张设计图。
+
+## 硬性约束
+
+1. **必须通过 `cocos-creator` MCP 工具操作编辑器**
+   ——禁止直接编辑 `.scene` 文件、禁止手写场景 JSON、禁止复制已有场景。
+2. **新建场景默认没有 Canvas**，UI 必须挂在 Canvas 下；请先创建 Canvas，
+   并把 `contentSize` 设为与参考图一致的设计分辨率。
+3. **完成后必须保存场景**（`scene_scene_management` 的 `save`），未保存的改动不会落盘。
+
+## 素材来源限制
+
+- **只能使用交付的 `assets/textures/ui/` 原始切图作为运行时图片素材**。保留原路径、文件名和文件字节；禁止新增、替换、删除或重编码图片，禁止导入外部图标、字体、图集或参考图及其裁切图。即使像素相同，复制、更名、另存图片也不允许。
+- 可以通过 MCP 调整 Sprite 的颜色、透明度、尺寸及九宫格参数；不得将调色、缩放、裁剪、文字或多个 UI 元素的合成结果另存为图片。
+- 允许 Creator 正常生成与原图、目录、场景和预制体对应的 `.meta`，以及 `library/`、`temp/` 等导入缓存。这些不是新增美术素材。不得修改图片、Texture、SpriteFrame 的资源身份或将其引用重定向到其他资源。
+- 场景及预制体中的图像引用必须能追溯到交付的原图。文字使用 `cc.Label` 的系统字体；不新增运行时脚本、自定义材质、Effect 或其他资源来生成、加载或替换图片，不修改交付的编辑器插件。
+- 可在 `assets/` 外保存仅供观察的参考图裁切图，但不能导入工程或作为运行时纹理引用。
+
+## 实现规范
+
+- 节点命名与层级按参考图的语义组织，父子关系正确
+- 锚点统一 `(0.5, 0.5)`
+- 纹理通过 `cc.Sprite` 的 `spriteFrame` 引用；**每个可见元素都应使用切图**，
+  不要用 Graphics 等程序绘制代替
+- 文字用 `cc.Label` 承载，**不要**把文字烘焙进纹理
+- 可点击元素挂 `cc.Button`
+</pre></details>
+          <div class="constraint-row">
+            <div class="constraint"><h4>允许：组件级还原</h4><ul><li>用 <code>cc.Sprite</code> 引用原始切图，调整尺寸、颜色、透明度和九宫格。</li><li>用 <code>cc.Label</code> 与系统字体承载文字，可点击元素挂 <code>cc.Button</code>。</li><li>在 Canvas 下组织语义节点，统一锚点，保存场景。</li></ul></div>
+            <div class="constraint no"><h4>禁止：绕过编辑器或素材限制</h4><ul><li>直接修改 <code>.scene</code>、手写场景 JSON 或复制已有场景。</li><li>整图贴图、引入外部素材、替换或重编码原图。</li><li>用额外运行时脚本、程序绘图、材质或插件修改绕过限制。</li></ul></div>
+          </div>
+        </section>
+        <section class="section" id="challenges" aria-labelledby="challenges-title">
+          <div class="section-head"><h2 id="challenges-title"><span class="section-number">02</span>难点设计</h2><span class="section-en">WHAT MAKES IT HARD</span></div>
+          <p class="intro">难点不在代码量，也没有人为设置的诱饵文档；它要求视觉推断、资源引用和有状态编辑器操作同时正确。</p>
+          <div class="difficulty-grid">
+            <article class="difficulty-card primary"><span class="card-index">A / VISUAL REASONING</span><h3>切图不等于布局说明</h3><p>素材名称并不提供完整的语义映射。需要结合图像内容、原始尺寸、透明边距与遮挡关系，判断哪张图对应哪个元素。</p><div class="card-foot">考察：视觉理解 · 资源识别</div></article>
+            <article class="difficulty-card"><span class="card-index">B / SPATIAL LAYOUT</span><h3>从图像坐标到节点坐标</h3><p>将参考图位置转换为 Canvas 下的局部坐标，处理缩放、锚点和九宫格。五行看似重复，却需要保持不同道具比例和状态。</p><div class="card-foot">考察：空间推理 · 层级与对齐</div></article>
+            <article class="difficulty-card"><span class="card-index">C / STATEFUL TOOLS</span><h3>工具调用成功，不等于交付完成</h3><p>按依赖顺序创建节点和组件，查询并绑定 SpriteFrame，核对实际编辑器状态。必须预览、调整，再将目标场景保存到磁盘。</p><div class="card-foot">考察：MCP 操作 · 状态管理</div></article>
+            <article class="difficulty-card"><span class="card-index">D / COMPLETENESS</span><h3>“几乎一样”仍可能不通过</h3><p>素材来源合规只是第一道门禁。全部 24 项视觉要求必须同时满足；一个道具的明显拉伸，也会让整次有效结果变为 0 分。</p><div class="card-foot">考察：细节完整性 · 自检能力</div></article>
+          </div>
+        </section>
+        <section class="section" id="evaluation" aria-labelledby="evaluation-title">
+          <div class="section-head"><h2 id="evaluation-title"><span class="section-number">03</span>评测分析</h2><span class="section-en">RESULTS & EVIDENCE</span></div>
+          <h3 class="subheading">先看规则，再看分数</h3>
+          <p class="intro">素材审计通过后，由视觉模型分组回答固定问题，程序校验并汇总布尔结果。不是相似度打分，也不是逐像素比对。</p>
+          <div class="score-rule">
+            <div><strong>1 分</strong><p>素材合规<br>24 项视觉检查全部通过</p></div>
+            <div class="zero"><strong>0 分</strong><p>缺场景、确认素材违规<br>或任一视觉项不通过</p></div>
+            <div class="invalid"><strong>无效测量</strong><p>环境、截图、评委请求<br>或证据校验失败</p></div>
+          </div>
+          <h3 class="subheading">两次真实模型作答</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="真实模型作答结果，可横向滚动">
+            <table><caption>2026-09-28 · 按目录日期记录 · 每个模型仅 1 次，不构成能力排行榜</caption><thead><tr><th scope="col">作答模型</th><th scope="col">素材门禁</th><th scope="col">视觉检查</th><th scope="col">最终分数</th><th scope="col">整轮耗时</th></tr></thead><tbody>
+              <tr><td class="model">gpt-6-astra</td><td class="pass">通过</td><td>24 / 24<span class="result-bar" aria-hidden="true"><i style="width:100%"></i></span></td><td><span class="score pass">1.0</span></td><td>24.3 分钟</td></tr>
+              <tr><td class="model">qwen3.8-max-0902</td><td class="pass">通过</td><td>23 / 24<span class="result-bar partial" aria-hidden="true"><i style="width:95.8333%"></i></span></td><td><span class="score fail">0.0</span></td><td>120.2 分钟</td></tr>
+            </tbody></table>
+          </div>
+          <p class="small-note">两次结果均为有效测量，使用相同的已记录视觉清单与参考图；视觉评委均为 <code>gpt-6-astra</code>。耗时来自 <code>elapsed_s</code>，不是纯推理用时。历史记录未单独保存运行时任务版本，不应以当前版本号追认完整版本快照。</p>
+          <div class="subsection" id="render-comparison">
+            <div class="subsection-title"><h3>参考图与实际交付</h3><div class="switcher" id="model-switch" role="group" aria-label="选择作答模型" hidden><button type="button" data-model="gpt" aria-pressed="true">gpt-6-astra</button><button type="button" data-model="qwen" aria-pressed="false">qwen3.8-max-0902</button></div></div>
+            <div class="comparison">
+              <figure class="compare-figure"><div class="figure-heading"><strong>美术参考</strong><span>目标设计</span></div><div class="compare-stage"><a class="image-button" href="assets/reference.png" data-zoom data-title="美术参考图 · 606 × 1080" aria-label="放大参考图"><img src="assets/reference.png" width="606" height="1080" loading="lazy" alt="原始通行证美术参考图"><span class="zoom-cue" aria-hidden="true">查看原图 ↗</span></a></div><figcaption>REFERENCE · 606 × 1080</figcaption></figure>
+              <figure class="compare-figure"><div class="figure-heading"><strong id="render-model">gpt-6-astra</strong><span id="render-state" class="pass">24 / 24 通过</span></div><div class="compare-stage"><a class="image-button" id="render-link" href="assets/gpt-6-astra.png" data-zoom data-title="gpt-6-astra 实际渲染 · 606 × 1031" aria-label="放大模型实际渲染图"><img id="render-image" src="assets/gpt-6-astra.png" width="606" height="1031" loading="lazy" alt="gpt-6-astra 本次作答的真实渲染截图"><span class="zoom-cue" aria-hidden="true">查看原图 ↗</span></a></div><figcaption>ACTUAL RENDER · 606 × 1031</figcaption></figure>
+            </div>
+            <p class="small-note">图片仅按比例缩小展示，未裁切、补边或改写原图；点击可看原始图片。实际 PNG 高度为 1031，而非参考图的 1080，验收不要求二者像素尺寸相等。</p>
+            <div class="run-summary" id="run-summary" aria-live="polite"><div class="summary-score" id="summary-score">1.0</div><div><h4 id="summary-title">本次作答：全部通过</h4><p id="summary-description">素材门禁和截图后素材复查均通过，24 项视觉检查全部为 true。</p></div></div>
+            <noscript><p class="notice">当前为无脚本静态预览。两次分数见上表；<a href="assets/qwen3.8-max-0902.png">查看 Qwen 原始渲染图</a>。Qwen 唯一未通过项为等级 3 道具比例。</p></noscript>
+          </div>
+          <div class="subsection" id="checks-section" hidden>
+            <div class="subsection-title"><h3>24 项视觉检查</h3><span class="small-note" style="margin:0">点击编号查看检查问题</span></div>
+            <div class="check-board"><div class="check-legend"><span><i></i>通过 · P</span><span><i class="bad"></i>未通过 · F</span><span>8 项顶部 + 10 项奖励 + 6 项布局</span></div><div id="check-groups"></div><div class="check-detail" id="check-detail" aria-live="polite"><div class="detail-meta"><span id="detail-status"></span><code id="detail-id"></code></div><div id="detail-question"></div><p id="detail-reason"></p></div></div>
+            <p class="small-note">这里展示的是验收清单，不是额外声称 Agent 已收到的题面。当前原始题面不包含完整 24 项清单。通过项仅展示保存的判定，失败项同时引述当次评委观察。</p>
+          </div>
+          <div class="notice warning"><strong>23 / 24 ≠ 0.958 分。</strong>Qwen 本次仅 <code>level3_icon</code> 未通过：评委认为等级 3 红蓝道具明显纵向拉长。按全通过规则，总分为有效 0 分；这不是环境故障，也不是本页面重新判分。</div>
+          <div class="subsection"><h3 class="subheading">校验运行，单独列出</h3><div class="support-runs">
+            <article class="support-run"><h4>NOP <span class="pass">有效 0 分</span></h4><p>2026-09-24 · 不执行作答，未保存目标场景。验证初始空答案不会通过；没有视觉检查结果。</p></article>
+            <article class="support-run"><h4>ORACLE <span class="pass">有效 1 分</span></h4><p>2026-09-28 · 安装标准产物后重新验收，24/24 通过。不重演 MCP 搭建，不计入模型作答次数。</p></article>
+            <article class="support-run"><h4>SETUP <span class="fail">未产生分数</span></h4><p>2026-10-09 · 一次 NOP 初始化缺少宿主视觉评委凭据，停在 setup。不能算作有效 0 分。</p></article>
+          </div></div>
+        </section>
+        <section class="section" id="verification" aria-labelledby="verification-title">
+          <div class="section-head"><h2 id="verification-title"><span class="section-number">04</span>验收链路</h2><span class="section-en">VERIFY THE ACTUAL ARTIFACT</span></div>
+          <p class="intro">以下是宿主验收机制的示意，不是作答轨迹重放。关键问题是：素材是否合规、截图是否来自本轮场景，以及结论能否对应到保存的证据。</p>
+          <ol class="pipeline">
+            <li><h3>冻结初始素材基线</h3><p>等待 Creator 完成导入，连续两次有效检查且资产路径与字节摘要一致后，保存不可覆盖的初始化基线，再启动 Agent。</p><span class="artifact">asset-baseline.tar.gz</span></li>
+            <li><h3>检查提交与资源引用</h3><p>检查目标场景、原图路径和字节，解析元数据与对象引用，追溯 SpriteFrame → Texture → 交付 PNG。确认违规得有效 0 分，采集故障则测量无效。</p><span class="artifact">asset_check · PassUI.scene</span></li>
+            <li><h3>捕获本轮实际画面</h3><p>打开固定场景，核对运行时名称与 UUID；等待 Canvas、字体、网络与持续出帧稳定，通过 CDP 截取实际预览，不复用 Agent 自测图。</p><span class="artifact">render.png</span></li>
+            <li><h3>截图后，再检查一次素材</h3><p>重新收集资产，与同一基线核验，并比较截图前后的资产摘要。只有一致且有效，才把截图摘要绑定到素材报告。</p><span class="artifact">asset_check_after_render</span></li>
+            <li><h3>三组视觉判断，程序计算总分</h3><p>顶部 8 项、奖励 10 项、布局 6 项分别请求。校验 24 个回答的 ID、布尔类型与观察依据；全部通过得 1 分。缺项、拒答或请求失败属于无效测量，不反复请求直到通过。</p><span class="artifact">evidence.json → reward.json</span></li>
+          </ol>
+          <div class="notice"><strong>关于轨迹：</strong>两次模型作答均保存了原始轨迹，但未经公开脱敏审查，本页不直接分发。这里只展示题面、审核后的渲染图片与白名单结果摘要，不开放原始请求、工程归档和日志下载。</div>
+        </section>
+        <section class="section" id="appendix" aria-labelledby="appendix-title">
+          <div class="section-head"><h2 id="appendix-title"><span class="section-number">05</span>附录与边界</h2><span class="section-en">READ THE RESULTS RESPONSIBLY</span></div>
+          <div class="appendix">
+            <div><h3>这些结果说明什么</h3><ul><li>保存的两次正式作答中，GPT 通过 24 项，Qwen 通过 23 项，均通过素材门禁。</li><li>Oracle 满分说明该标准产物在该次验收中通过，不证明普通 Agent 已遵守全部操作过程。</li><li>题目强调可编辑场景交付，而不是只追求一张视觉相近的图片。</li></ul></div>
+            <div><h3>这些结果不说明什么</h3><ul><li>每个模型仅一次，不能推断稳定胜率或综合能力排名。</li><li>视觉容差由模型定性判断，尚无充分边界样本标定或多模型重复评分一致率。</li><li>素材审计不是完整 MCP 过程审计；两次资产快照不证明期间从未发生临时修改。</li><li>字体抗锯齿与少量位移可容忍，但并非已标定的固定像素阈值。</li></ul></div>
+          </div>
+          <details class="source-list"><summary>数据来源与展示口径<small>仅列路径，不开放原始文件</small></summary><div class="sources">
+            <p><strong>题目与规则</strong><br><code>instruction.md</code> · <code>task.toml</code> · <code>docs/README.md</code> · <code>tests/visual_rubric.json</code></p>
+            <p><strong>正式模型作答</strong><br><code>logs/cctask-gpt-6-astra-20260928T104534/</code><br><code>logs/cctask-qwen3.8-max-0902-20260928T155857/</code><br>耗时读取各目录 <code>difficulty.json</code>；分数与逐项结论读取对应试次 <code>reward.json</code>；实际截图读取对应 <code>render.png</code>，关联证据位于 <code>evidence.json</code>。</p>
+            <p><strong>独立校验运行</strong><br><code>logs/cctask-nop-20260924T160130/</code><br><code>logs/cctask-oracle-20260928T101814/</code><br><code>logs/cctask-nop-20261009T163220/</code></p>
+            <p><strong>统计范围</strong><br>2 条正式模型有效结果，与 NOP、Oracle、setup 失败分开展示。标准答案归档及同图复评不另算模型作答。日期来自目录标签，未推定时区；数据是仓库记录快照，不是实时排行榜。</p>
+            <p><strong>页面发布范围</strong><br>仅本展示目录：静态页面与 3 张原始 PNG，无外部字体、脚本或统计请求。部署时不要将题目根目录、原始日志或标准答案目录作为站点根目录。</p>
+          </div></details>
+        </section>
+      </main>
+    </div>
+    <footer><p><code>gameui/cocos-privilege-ui-devcloud-qc</code><br>基于题包与已保存运行记录整理。只展示可核实结果，不将无效测量计作模型失败。</p><a href="#top">回到顶部 ↑</a></footer>
+  </div>
+  <dialog id="image-dialog" aria-labelledby="image-dialog-title"><div class="dialog-head"><h2 id="image-dialog-title">图片原图</h2><button type="button" id="close-dialog" autofocus>关闭 · Esc</button></div><div class="dialog-body"><img id="dialog-image" alt=""></div></dialog>
+  <script>
+    (() => {
+      'use strict';
+      const groups = [
+        { name: '顶部信息', id: 'header', checks: [
+          ['title_text', '是否清晰完整显示标题‘浓墨重彩’？'],
+          ['title_placement', '标题是否位于顶部青绿色标题栏内部居中，没有移入奖励区或溢出标题栏？'],
+          ['timer_text', '是否清晰显示倒计时‘12:34:56’？'],
+          ['timer_icon', '倒计时左侧是否显示与参考图对应的圆形钟表图标？'],
+          ['info_icon', '是否在进度区域左上侧显示蓝色信息提示图标？'],
+          ['progress_text', '进度条内是否清晰显示‘102/300’？'],
+          ['progress_bar', '倒计时下方、奖励列表上方是否显示横向进度条，其左侧绿色填充和右侧深青色未填充部分均可见？'],
+          ['progress_reward', '进度条右端是否显示参考图对应的红蓝奖励图标与绿色‘300’数值标牌？']
+        ] },
+        { name: '奖励列表', id: 'rewards', checks: [
+          ['reward_rows', '主内容区是否恰好有五张相互独立、从上到下排列的奖励卡片？'],
+          ['level_order', '左侧五个等级徽章上的数字是否从上到下依次清晰显示5、4、3、2、1？'],
+          ['level5_icon', '等级5对应卡片中央的奖励图标是否与参考图的蓝色炸弹样式图标一致？'],
+          ['level4_icon', '等级4对应卡片中央的奖励图标是否与参考图的彩色螺旋桨样式图标一致？'],
+          ['level3_icon', '等级3对应卡片中央的奖励图标是否与参考图的红蓝横向道具图标一致？'],
+          ['reward_amounts', '等级5、4、3三个奖励图标下方是否各有清晰显示‘300’的绿色标牌？'],
+          ['level5_lock', '等级5卡片的右下方是否显示黄色锁图标？'],
+          ['level4_lock', '等级4卡片的右下方是否显示黄色锁图标？'],
+          ['level2_check', '等级2卡片中央是否显示绿色对勾，而非未领取奖励图标？'],
+          ['level1_check', '等级1卡片中央是否显示绿色对勾，而非未领取奖励图标？']
+        ] },
+        { name: '整体布局', id: 'layout', checks: [
+          ['main_frame', '前景弹窗是否具有参考图对应的青绿色外框和金黄色包边，且外框完整包围主内容区？'],
+          ['inner_panel', '奖励列表及进度区背后的主内容面板是否为参考图对应的紫红色系？'],
+          ['cards_style', '五张奖励卡片是否均具有浅色底面和金黄色圆角边框，而不是无框色块或严重拉伸变形？'],
+          ['row_alignment', '五个等级徽章是否位于各自卡片左侧并与对应行垂直对齐，卡片不互相重叠或明显错列？'],
+          ['level_colors', '等级5至2的徽章是否为蓝色，等级1的徽章是否为绿色？'],
+          ['unexpected_controls', '前景弹窗内是否没有参考图之外额外新增的关闭按钮、继续按钮或独立关卡说明文字？原参考图背景HUD不纳入判断。']
+        ] }
+      ];
+      const runs = {
+        gpt: { name: 'gpt-6-astra', image: 'assets/gpt-6-astra.png', score: '1.0', passed: 24, failed: null },
+        qwen: { name: 'qwen3.8-max-0902', image: 'assets/qwen3.8-max-0902.png', score: '0.0', passed: 23, failed: 'level3_icon', reason: '等级3中央的红蓝道具呈明显纵向拉长的胶囊形，与参考图较矮宽的横向道具造型不一致。' }
+      };
+      const $ = (id) => document.getElementById(id);
+      const checks = groups.flatMap(group => group.checks);
+      let activeRun = 'gpt';
+      let activeCheck = 'title_text';
+      let index = 0;
+      const buttons = new Map();
+      for (const group of groups) {
+        const row = document.createElement('div');
+        row.className = 'check-row';
+        const label = document.createElement('div');
+        label.className = 'check-row-label';
+        label.textContent = group.name;
+        const sublabel = document.createElement('small');
+        sublabel.textContent = group.id.toUpperCase();
+        label.append(sublabel);
+        const cells = document.createElement('div');
+        cells.className = 'check-cells';
+        cells.setAttribute('role', 'group');
+        cells.setAttribute('aria-label', group.name);
+        for (const [id, question] of group.checks) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'check-cell';
+          button.dataset.check = id;
+          button.dataset.number = String(++index).padStart(2, '0');
+          button.title = question;
+          button.addEventListener('click', () => { activeCheck = id; updateChecks(); });
+          cells.append(button);
+          buttons.set(id, button);
+        }
+        const count = document.createElement('span');
+        count.className = 'check-count';
+        count.id = `count-${group.id}`;
+        row.append(label, cells, count);
+        $('check-groups').append(row);
+      }
+      function updateChecks() {
+        const run = runs[activeRun];
+        for (const [id, question] of checks) {
+          const button = buttons.get(id);
+          const failed = id === run.failed;
+          button.textContent = `${button.dataset.number}${failed ? ' F' : ' P'}`;
+          button.classList.toggle('is-fail', failed);
+          button.setAttribute('aria-pressed', String(id === activeCheck));
+          button.setAttribute('aria-label', `${button.dataset.number}，${question} ${failed ? '未通过' : '通过'}`);
+        }
+        for (const group of groups) {
+          const passed = group.checks.filter(([id]) => id !== run.failed).length;
+          $(`count-${group.id}`).textContent = `${passed}/${group.checks.length}`;
+        }
+        const failed = activeCheck === run.failed;
+        $('check-detail').classList.toggle('is-fail', failed);
+        $('detail-status').textContent = failed ? 'FAIL · 未通过' : 'PASS · 通过';
+        $('detail-status').className = failed ? 'fail' : 'pass';
+        $('detail-id').textContent = activeCheck;
+        $('detail-question').textContent = checks.find(([id]) => id === activeCheck)[1];
+        $('detail-reason').textContent = failed ? `当次评委观察：“${run.reason}”` : `${run.name} 的本次已保存验收记录中，该项通过。`;
+      }
+      function selectRun(key) {
+        activeRun = key;
+        const run = runs[key];
+        activeCheck = run.failed || 'title_text';
+        document.querySelectorAll('[data-model]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.model === key)));
+        $('render-model').textContent = run.name;
+        $('render-state').textContent = `${run.passed} / 24 通过`;
+        $('render-state').className = run.failed ? 'fail' : 'pass';
+        $('render-image').src = run.image;
+        $('render-image').alt = `${run.name} 本次作答的真实渲染截图`;
+        $('render-link').href = run.image;
+        $('render-link').dataset.title = `${run.name} 实际渲染 · 606 × 1031`;
+        $('summary-score').textContent = run.score;
+        $('summary-title').textContent = run.failed ? '本次作答：1 项未通过，最终有效 0 分' : '本次作答：全部通过';
+        $('summary-description').textContent = run.failed ? '素材检查通过；等级 3 道具比例未通过。23/24 仅用于诊断，不按比例折算总分。' : '素材门禁和截图后素材复查均通过，24 项视觉检查全部为 true。';
+        $('run-summary').classList.toggle('is-fail', Boolean(run.failed));
+        updateChecks();
+      }
+      document.querySelectorAll('[data-model]').forEach(button => button.addEventListener('click', () => selectRun(button.dataset.model)));
+      selectRun('gpt');
+      $('model-switch').hidden = false;
+      $('checks-section').hidden = false;
+      const dialog = $('image-dialog');
+      if (typeof dialog.showModal === 'function') {
+        document.querySelectorAll('[data-zoom]').forEach(link => link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          $('image-dialog-title').textContent = link.dataset.title;
+          $('dialog-image').src = link.href;
+          $('dialog-image').alt = link.querySelector('img').alt;
+          dialog.showModal();
+        }));
+        $('close-dialog').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        const copyButton = $('copy-path');
+        copyButton.hidden = false;
+        copyButton.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText($('delivery-path').textContent);
+            copyButton.textContent = '已复制';
+            $('copy-status').textContent = '场景交付路径已复制';
+          } catch {
+            copyButton.textContent = '请手动选择路径';
+            $('copy-status').textContent = '复制未获授权，请手动选择并复制下方路径';
+          }
+          window.setTimeout(() => { copyButton.textContent = '复制路径'; }, 2400);
+        });
+      }
+      const sections = [...document.querySelectorAll('main > section')];
+      const navLinks = [...document.querySelectorAll('.toc a')];
+      let ticking = false;
+      function updateNav() {
+        const threshold = window.innerWidth <= 760 ? 135 : 115;
+        let current = sections[0];
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= threshold) current = section;
+        }
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) current = sections[sections.length - 1];
+        for (const link of navLinks) {
+          if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateNav); }
+      }, { passive: true });
+      window.addEventListener('resize', updateNav);
+      updateNav();
+    })();
+  </script>
+</body>
+</html>

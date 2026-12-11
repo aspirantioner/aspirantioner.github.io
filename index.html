@@ -52,10 +52,22 @@
 
   <h3 data-zh="垂类评测集构建" data-en="Domain-specific evaluation sets">垂类评测集构建</h3>
   <ul>
-    <li data-zh="<b>DiverseCC</b>：取材于真实办公场景中各专业方向的任务，涵盖前后端开发、UI 与游戏设计、客户端开发、模型训练等，用于 coding 方向模型能力的评估与训练。目前在既有评测框架之上，为不同类型的任务补齐各自所需的运行与验证环境，使其能够规模化地支撑训练。"
-        data-en="<b>DiverseCC</b>: tasks drawn from the real work of different specialities &mdash; front-end and back-end development, UI and game design, client development, model training &mdash; used to evaluate and train coding ability. On top of the existing evaluation framework, I build out the run-time and verification environments each task type requires, so they can support training at scale."></li>
+    <li id="diversecc" data-zh="<b>DiverseCC</b>：取材于真实办公场景中各专业方向的任务，涵盖前后端开发、UI 与游戏设计、客户端开发、模型训练等，用于 coding 方向模型能力的评估与训练。目前在既有评测框架之上，为不同类型的任务补齐各自所需的运行与验证环境，使其能够规模化地支撑训练。<a href=&quot;examples/cocos-privilege-ui/&quot;>例题展示 →</a>"
+        data-en="<b>DiverseCC</b>: tasks drawn from the real work of different specialities &mdash; front-end and back-end development, UI and game design, client development, model training &mdash; used to evaluate and train coding ability. On top of the existing evaluation framework, I build out the run-time and verification environments each task type requires, so they can support training at scale. <a href=&quot;examples/cocos-privilege-ui/&quot;>Example task (Chinese) →</a>"></li>
     <li class="shot">
       <a href="assets/diversecc.png"><img src="assets/diversecc.png" alt="DiverseCC 的任务提案列表"></a>
+    </li>
+    <li class="task-example">
+      <a class="task-example-link" href="examples/cocos-privilege-ui/">
+        <img src="examples/cocos-privilege-ui/assets/reference.png" width="606" height="1080" loading="lazy" alt="Cocos 通行证 UI 设计参考 / Cocos pass UI design reference">
+        <div>
+          <span class="task-example-label" data-zh="DiverseCC · 游戏开发例题" data-en="DiverseCC · Game development example">DiverseCC · 游戏开发例题</span>
+          <h4 data-zh="浓墨重彩：通行证 UI 还原" data-en="Rebuilding a game pass UI in Cocos Creator">浓墨重彩：通行证 UI 还原</h4>
+          <p data-zh="给定一张设计图和 27 张切图，通过 MCP 操作编辑器，交付可编辑场景。展示完整题面、视觉对照、24 项检查与已保存的作答结果。"
+             data-en="Given a design reference and 27 image assets, use MCP to build an editable scene in the editor. Explore the prompt, visual comparisons, 24 checks and recorded run results.">给定一张设计图和 27 张切图，通过 MCP 操作编辑器，交付可编辑场景。展示完整题面、视觉对照、24 项检查与已保存的作答结果。</p>
+          <span class="task-example-go" data-zh="查看完整例题 →" data-en="Explore the example (Chinese) →">查看完整例题 →</span>
+        </div>
+      </a>
     </li>
     <li data-zh="<b>cross-source multi-file search</b>：跨来源、多文件的检索任务；证据分散在代码仓库、文档、邮件与聊天记录等多个信息源中，最终答案需交叉核对多份材料方能确定。<a href=&quot;cross-source-search.html&quot;>介绍页 →</a>"
         data-en="<b>cross-source multi-file search</b>: a cross-source, multi-file retrieval task; the evidence is spread across a repository, documents, mail and chat, and the answer is settled only by cross-checking several sources. <a href=&quot;cross-source-search.html&quot;>Overview page →</a>"></li>
